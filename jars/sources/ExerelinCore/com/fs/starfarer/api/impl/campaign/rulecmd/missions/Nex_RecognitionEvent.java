@@ -50,7 +50,7 @@ public class Nex_RecognitionEvent extends BaseCommandPlugin {
 
 	public static void applyGreatFleet(MarketAPI market, FactionAPI faction, Map<String, MemoryAPI> memoryMap) {
 		faction.getMemoryWithoutUpdate().set(FactionRecognitionIntel.MEMORY_KEY_GREAT_FLEET_VISITED, true);
-		FactionRecognitionIntel.getInstance().addFactor(new GreatFleetFactor(faction));
+		if (FactionRecognitionIntel.getInstance() != null) FactionRecognitionIntel.getInstance().addFactor(new GreatFleetFactor(faction));
 
 		if (Nex_MiscCMD.hasSierra()) {
 			memoryMap.get(MemKeys.PLAYER).set("$nex_didGreatFleetWithSierra", market.getName());
