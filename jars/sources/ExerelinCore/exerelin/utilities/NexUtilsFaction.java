@@ -62,13 +62,17 @@ public class NexUtilsFaction {
 
     public static FactionAPI getClaimingFaction(SectorEntityToken entity) {
         if (entity.getContainingLocation() != null) {
-            String claimedBy = entity.getContainingLocation().getMemoryWithoutUpdate().getString(MemFlags.CLAIMING_FACTION);
-            if (claimedBy != null) {
-                return Global.getSector().getFaction(claimedBy);
-            }
-            return getSystemOwner(entity.getContainingLocation());
+            return getClaimingFaction(entity.getContainingLocation());
         }
         return null;
+    }
+
+    public static FactionAPI getClaimingFaction(LocationAPI loc) {
+        String claimedBy = loc.getMemoryWithoutUpdate().getString(MemFlags.CLAIMING_FACTION);
+        if (claimedBy != null) {
+            return Global.getSector().getFaction(claimedBy);
+        }
+        return getSystemOwner(loc);
     }
     
     public static boolean doesFactionExist(String factionId)

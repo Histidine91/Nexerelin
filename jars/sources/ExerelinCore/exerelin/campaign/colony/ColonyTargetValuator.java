@@ -201,6 +201,9 @@ public class ColonyTargetValuator {
 		if (!isCore && !NexConfig.colonizeOutsideCore) {
 			return false;
 		}
+		if (NexConfig.onlyColonizeClaimedSystems && NexUtilsFaction.getClaimingFaction(system) != faction) {
+			return false;
+		}
 		
 		if (!NexUtilsAstro.canHaveCommRelay(system)) {
 			//log.info(system.getName() + " cannot have comm relay");

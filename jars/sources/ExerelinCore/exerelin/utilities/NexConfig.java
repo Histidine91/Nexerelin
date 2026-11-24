@@ -148,6 +148,7 @@ public class NexConfig
     public static float colonyExpeditionInterval = 270;
     public static boolean colonyExpeditionsOnlyAfterPlayerColony = false;
     public static boolean colonizeOutsideCore = true;
+    public static boolean onlyColonizeClaimedSystems = false;
     
     public static float specialForcesPointMult = 1;
     public static float specialForcesSizeMult = 1;
@@ -301,6 +302,7 @@ public class NexConfig
             colonyExpeditionInterval = (float)settings.optDouble("colonyExpeditionInterval", colonyExpeditionInterval);
             colonyExpeditionsOnlyAfterPlayerColony = settings.optBoolean("colonyExpeditionsOnlyAfterPlayerColony", colonyExpeditionsOnlyAfterPlayerColony);
             colonizeOutsideCore = settings.optBoolean("colonizeOutsideCore", colonizeOutsideCore);
+            onlyColonizeClaimedSystems = settings.optBoolean("onlyColonizeClaimedSystems", onlyColonizeClaimedSystems);
             
             specialForcesPointMult = (float)settings.optDouble("specialForcesPointMult", specialForcesPointMult);
             specialForcesSizeMult = (float)settings.optDouble("specialForcesPointMult", specialForcesSizeMult);
