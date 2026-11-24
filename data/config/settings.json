@@ -204,6 +204,7 @@
 	# Bonus XP values for most story-point-using actions
 	"bonusXP":{
 		"none":0,
+		"genericHalfXP":0.5,
 		
 		"agentOrderSuccess":0.75,
 		"agentOrderDetection":1,

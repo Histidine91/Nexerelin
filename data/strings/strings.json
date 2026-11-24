@@ -3140,6 +3140,15 @@
 		"blueprintSwapGainedPoints":"Gained $points points",
 		"blueprintSwapLostPoints":"Lost $points points",
 		
+		"blueprintSwapCustom_header":"Blueprint request",
+		"blueprintSwapCustom_headerPreConfirm":"Purchased items",
+		"blueprintSwapCustom_pointsAvailable":"Points available",
+		"blueprintSwapCustom_pointsRequired":"Points required",
+		"blueprintSwapCustom_pointsNotEnough":"Not enough points",
+		"blueprintSwapCustom_cost":"Cost: %s (%s available)",
+		"blueprintSwapCustom_empty":"No blueprints",
+		"blueprintSwapCustom_storyLog":"Obtained blueprint(s) through a special swap service",
+		
 		"hiddenBaseSupply":"Underground procurement",
 		"hiddenBaseDevelopmentLevel":"Development level",
 		"hiddenBaseDiscovered":"discovered",

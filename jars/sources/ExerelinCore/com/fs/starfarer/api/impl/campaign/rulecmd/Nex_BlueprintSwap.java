@@ -101,12 +101,17 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 				showCustomMenu(dialog, memoryMap);
 				break;
 			case "showCustomConfirmation":
+			{
 				FactionProductionAPI prod = (FactionProductionAPI)memoryMap.get(MemKeys.LOCAL).get(CUSTOM_PRODUCTION_KEY);
 				customProductionBeforeConfirm(prod, dialog, memoryMap);
 				break;
-			case "customConfirm":
-				customProductionConfirm();
+			}
+			case "confirmCustom":
+			{
+				FactionProductionAPI prod = (FactionProductionAPI)memoryMap.get(MemKeys.LOCAL).get(CUSTOM_PRODUCTION_KEY);
+				customProductionConfirm(prod, dialog, memoryMap);
 				break;
+			}
 		}
 		
 		return true;
@@ -361,6 +366,13 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 		text.addPara(desc.getText1FirstPara());
 		text.setFontInsignia();
 	}
+
+	protected void printPointsLostText(int points) {
+		String costStr = points + "";
+		String str = StringHelper.getStringAndSubstituteToken("exerelin_misc",
+				"blueprintSwapLostPoints", "$points", costStr);
+		text.addPara(str, Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), costStr);
+	}
 	
 	protected void purchase()
 	{
@@ -372,11 +384,8 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 		String str = StringHelper.getStringAndSubstituteToken("exerelin_misc", 
 							"blueprintSwapPurchased", "$name", toPurchase.name);
 		text.addPara(str, Misc.getPositiveHighlightColor(), Misc.getHighlightColor(), toPurchase.name);
-		
-		String costStr = (int)(toPurchase.cost) + "";
-		str = StringHelper.getStringAndSubstituteToken("exerelin_misc", 
-							"blueprintSwapLostPoints", "$points", costStr);
-		text.addPara(str, Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), costStr);
+
+		printPointsLostText((int)(toPurchase.cost));
 		text.setFontInsignia();
 		
 		// remove purchased blueprint from array
@@ -389,6 +398,8 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 	protected void showCustomMenu(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
 		List<String> empty = new ArrayList<>();
 		Set<String> ships = new HashSet<>();
+		Set<String> wings = new HashSet<>();
+		Set<String> weapons = new HashSet<>();
 		Set<String> banned = PrismMarket.getRestrictedBlueprints();
 
 		for (ShipHullSpecAPI hull : Global.getSettings().getAllShipHullSpecs()) {
@@ -401,7 +412,27 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 			ships.add(hullId);
 		}
 
-		dialog.showCustomProductionPicker(new BlueprintPickerDelegate(ships, empty, empty, getPoints(), dialog, memoryMap));
+		for (FighterWingSpecAPI wing : Global.getSettings().getAllFighterWingSpecs()) {
+			if (!wing.hasTag("rare_bp") || wing.hasTag(Tags.NO_DROP) || wing.hasTag(Tags.NO_BP_DROP))
+				continue;
+
+			String wingId = wing.getId();
+			if (playerFaction.knowsFighter(wingId) || banned.contains(wingId)) continue;
+
+			wings.add(wingId);
+		}
+
+		for (WeaponSpecAPI weapon : Global.getSettings().getAllWeaponSpecs()) {
+			if (!weapon.hasTag("rare_bp") || weapon.hasTag(Tags.NO_DROP) || weapon.hasTag(Tags.NO_BP_DROP))
+				continue;
+
+			String weaponId = weapon.getWeaponId();
+			if (playerFaction.knowsWeapon(weaponId) || banned.contains(weaponId)) continue;
+
+			weapons.add(weaponId);
+		}
+
+		dialog.showCustomProductionPicker(new BlueprintPickerDelegate(ships, weapons, wings, getPoints(), dialog, memoryMap));
 	}
 	
 	
@@ -594,36 +625,32 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 		return cost;
 	}
 
-	public static void customProductionBeforeConfirm(FactionProductionAPI production, InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
+	public void customProductionBeforeConfirm(FactionProductionAPI production, InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
 		// how it'll look: list of items, total cost, current points available; SP option priced accordingly
 		List<Pair<String, String>> items = new ArrayList<>();
-		int cost = 0;
 		int sp = 0;
 		float bonusXP = 0;
-		String availPoints = String.format("%.0f", getPoints());
+		String availPoints = Misc.getWithDGS(getPoints());
 
 		TextPanelAPI text = dialog.getTextPanel();
 		text.setFontSmallInsignia();
-		text.addPara("[temp] Purchased items");
+		text.addPara(StringHelper.getString("exerelin_misc", "blueprintSwapCustom_headerPreConfirm"));
 
 		for (FactionProductionAPI.ItemInProductionAPI item : production.getCurrent()) {
 			switch (item.getType()) {
 				case WEAPON:
-					cost += getBlueprintPointValue(Items.WEAPON_BP, item.getSpecId(), true);
 					sp++;
 					bonusXP += 50;
 					items.add(new Pair<>(Items.WEAPON_BP, item.getSpecId()));
 					text.addPara("  - " + item.getWeaponSpec().getWeaponName());
 					break;
 				case FIGHTER:
-					cost += getBlueprintPointValue(Items.FIGHTER_BP, item.getSpecId(), true);
 					sp++;
 					bonusXP += 50;
 					items.add(new Pair<>(Items.FIGHTER_BP, item.getSpecId()));
 					text.addPara("  - " + item.getWingSpec().getWingName());
 					break;
 				case SHIP:
-					cost += getBlueprintPointValue(Items.SHIP_BP, item.getSpecId(), true);
 					sp += item.getShipSpec().getHullSize().ordinal() - 1;
 					items.add(new Pair<>(Items.SHIP_BP, item.getSpecId()));
 					text.addPara("  - " + item.getShipSpec().getNameWithDesignationWithDashClass());
@@ -631,16 +658,67 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 			}
 		}
 
-		text.addPara(String.format("[temp] Cost: %s (%s available)", cost, availPoints));
+		sp -= Math.floor(bonusXP/100);
+		String bxpid = (bonusXP % 100) > 0 ? "genericHalfXP" : "none";
+
+		String cost = Misc.getWithDGS(production.getTotalCurrentCost());
+
+		text.addPara(String.format(StringHelper.getString("exerelin_misc", "blueprintSwapCustom_cost"), cost, availPoints));
 		text.highlightInLastPara(Misc.getHighlightColor(), cost + "", availPoints);
 
 		text.setFontInsignia();
 
-		SetStoryOption.set(dialog, sp, "nex_blueprintSwapCustomConfirm", "none", Sounds.STORY_POINT_SPEND, "[temp] Obtained blueprint(s) through a special swap service");
+		SetStoryOption.set(dialog, sp, "nex_blueprintSwapCustomConfirm", bxpid, Sounds.STORY_POINT_SPEND, StringHelper.getString("exerelin_misc", "blueprintSwapCustom_storyLog"));
 	}
 
-	public static void customProductionConfirm() {
-		// TODO: add BPs to inventory, including conversion to Tiandong/Roider retrofit templates
+	public void customProductionConfirm(FactionProductionAPI production, InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
+		//List<Pair<String, String>> items = new ArrayList<>();
+		CargoAPI pc = Global.getSector().getPlayerFleet().getCargo();
+		TextPanelAPI text = dialog.getTextPanel();
+		SpecialItemData data;
+		String itemId;
+
+		for (FactionProductionAPI.ItemInProductionAPI item : production.getCurrent()) {
+			switch (item.getType()) {
+				case WEAPON:
+					data = new SpecialItemData(Items.WEAPON_BP, item.getSpecId());
+					pc.addSpecial(data, item.getQuantity());
+					AddRemoveCommodity.addItemGainText(data, item.getQuantity(), text);
+					break;
+				case FIGHTER:
+					FighterWingSpecAPI wing = Global.getSettings().getFighterWingSpec(item.getSpecId());
+					if (wing.hasTag("tiandong_retrofit")) {
+						itemId = "tiandong_retrofit_fighter_bp";
+					} else {
+						itemId = Items.FIGHTER_BP;
+					}
+					data = new SpecialItemData(itemId, item.getSpecId());
+					pc.addSpecial(data, item.getQuantity());
+					AddRemoveCommodity.addItemGainText(data, item.getQuantity(), text);
+					break;
+				case SHIP:
+					ShipHullSpecAPI hull = Global.getSettings().getHullSpec(item.getSpecId());
+					if (hull.hasTag("tiandong_retrofit")) {
+						itemId = "tiandong_retrofit_bp";
+					} else if (hull.hasTag("roider_retrofit")) {
+						itemId = "roider_retrofit_bp";
+					} else {
+						itemId = Items.SHIP_BP;
+					}
+
+					data = new SpecialItemData(itemId, item.getSpecId());
+					pc.addSpecial(data, item.getQuantity());
+					AddRemoveCommodity.addItemGainText(data, item.getQuantity(), text);
+					break;
+			}
+		}
+
+		int cost = production.getTotalCurrentCost();
+		float newPoints = addPoints(-cost);
+		text.setFontSmallInsignia();
+		printPointsLostText(cost);
+		text.setFontInsignia();
+		updatePointsInMemory(newPoints);
 	}
 	
 	public static float addPoints(float points)
@@ -728,24 +806,24 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 
 		@Override
 		public String getMaximumOrderValueLabelOverride() {
-			return "[temp] Blueprint points available";
+			return StringHelper.getString("exerelin_misc", "blueprintSwapCustom_pointsAvailable");
 		}
 
 		@Override
 		public String getCurrentOrderValueLabelOverride() {
-			return "[temp] Blueprint points required";
+			return StringHelper.getString("exerelin_misc", "blueprintSwapCustom_pointsRequired");
 		}
 		@Override
 		public String getItemGoesOverMaxValueStringOverride() {
-			return "[temp] Not enough blueprint points";
+			return StringHelper.getString("exerelin_misc", "blueprintSwapCustom_pointsNotEnough");
 		}
 		@Override
 		public String getCustomOrderLabelOverride() {
-			return "[temp] Blueprint request";
+			return StringHelper.getString("exerelin_misc", "blueprintSwapCustom_header");
 		}
 		@Override
 		public String getNoProductionOrdersLabelOverride() {
-			return "[temp] No blueprints";
+			return StringHelper.getString("exerelin_misc", "blueprintSwapCustom_empty");
 		}
 		@Override
 		public boolean withQuantityLimits() {
