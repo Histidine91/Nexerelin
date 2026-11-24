@@ -17,8 +17,10 @@ import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.Token;
 import exerelin.campaign.intel.PlayerOutpostIntel;
 import exerelin.utilities.CrewReplacerUtils;
+import exerelin.utilities.NexUtilsFaction;
 import exerelin.utilities.StringHelper;
-import java.awt.Color;
+
+import java.awt.*;
 import java.util.List;
 import java.util.Map;
 
@@ -44,6 +46,8 @@ public class Nex_PlayerOutpost extends BaseCommandPlugin {
 				return true;
 			case "isDeepSpace":
 				return isDeepSpace(dialog.getInteractionTarget());
+			case "isCoreWorldsForbidden":
+				return isCoreWorldsForbidden(dialog.getInteractionTarget());
 		}
 			
 		return true;
@@ -62,6 +66,14 @@ public class Nex_PlayerOutpost extends BaseCommandPlugin {
 
 	protected static boolean isDeepSpace(SectorEntityToken entity) {
 		return entity.getStarSystem() != null && entity.getStarSystem().getType() == StarSystemGenerator.StarSystemType.DEEP_SPACE;
+	}
+
+	protected static boolean isCoreWorldsForbidden(SectorEntityToken entity) {
+		if (!Misc.isExtended()) return false;
+		FactionAPI claimedBy = NexUtilsFaction.getClaimingFaction(entity);
+		if (claimedBy != null && !claimedBy.isPlayerFaction()) return true;
+
+		return false;
 	}
 	
 	protected boolean addCostEntry(ResourceCostPanelAPI cost, String commodityId, int needed)

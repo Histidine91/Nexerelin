@@ -40,6 +40,8 @@ public class PlayerOutpostIntel extends BaseIntelPlugin implements EconomyUpdate
 	public static final String ENTITY_TAG = "nex_playerOutpost";
 	public static final String MARKET_MEMORY_FLAG = "$nex_playerOutpost";
 	public static final String BUTTON_SCUTTLE = "scuttle";
+
+	public static float SURVIVAL_COST_MULT = 2;
 	
 	protected SectorEntityToken outpost;
 	protected MarketAPI market;
@@ -49,19 +51,19 @@ public class PlayerOutpostIntel extends BaseIntelPlugin implements EconomyUpdate
 	public static final String OUTPOST_COUNT_KEY = "$nex_playerOutpost_lifetimeCount";
 		
 	public static int getMetalsRequired() {
-		return Global.getSettings().getInt("nex_playerOutpost_metals");
+		return Math.round(Global.getSettings().getInt("nex_playerOutpost_metals") * (Misc.isExtended() ? SURVIVAL_COST_MULT : 1));
 	}
 
 	public static int getMachineryRequired() {
-		return Global.getSettings().getInt("nex_playerOutpost_machinery");
+		return Math.round(Global.getSettings().getInt("nex_playerOutpost_machinery") * (Misc.isExtended() ? SURVIVAL_COST_MULT : 1));
 	}
 
 	public static int getSuppliesRequired() {
-		return Global.getSettings().getInt("nex_playerOutpost_supplies");
+		return Math.round(Global.getSettings().getInt("nex_playerOutpost_supplies")* (Misc.isExtended() ? SURVIVAL_COST_MULT : 1));
 	}
 	
 	public static int getCrewRequired() {
-		return Global.getSettings().getInt("nex_playerOutpost_crew");
+		return Math.round(Global.getSettings().getInt("nex_playerOutpost_crew")* (Misc.isExtended() ? SURVIVAL_COST_MULT : 1));
 	}
 	
 	public static int getGammaCoresRequired() {
@@ -69,11 +71,11 @@ public class PlayerOutpostIntel extends BaseIntelPlugin implements EconomyUpdate
 	}
 	
 	public static int getCreditsRequired() {
-		return Global.getSettings().getInt("nex_playerOutpost_credits");
+		return Math.round(Global.getSettings().getInt("nex_playerOutpost_credits")* (Misc.isExtended() ? SURVIVAL_COST_MULT : 1));
 	}
 	
 	public static int getUpkeep() {
-		return Global.getSettings().getInt("nex_playerOutpost_upkeep");
+		return Math.round(Global.getSettings().getInt("nex_playerOutpost_upkeep")* (Misc.isExtended() ? SURVIVAL_COST_MULT : 1));
 	}
 	
 	public static Set<PlayerOutpostIntel> getOutposts() {

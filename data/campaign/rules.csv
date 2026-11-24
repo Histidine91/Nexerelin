@@ -945,7 +945,7 @@ AddTextSmall ""You have $nex_BPSwap_pointsStr points.""
 SetTextHighlights $nex_BPSwap_pointsStr
 ShowPersonVisual","""Thank you for your business.""",,
 nex_blueprintSwapExit,DialogOptionSelected,$option == nex_blueprintSwapExit,FireAll PopulateOptions,,,
-nex_blueprintSwapCustom,DialogOptionSelected,$option == nex_blueprintSwapCustom,"AddTextSmall ""This lets you pick a specific blueprint. Each item costs five times the usual blueprint point cost. Ships cost  1/2/3/4 SP depending on hull size; all weapons and fighters cost 1 SP with 50% bonus XP.""
+nex_blueprintSwapCustom,DialogOptionSelected,$option == nex_blueprintSwapCustom,"AddTextSmall ""This lets you pick a specific blueprint. Each item costs five times the usual blueprint point cost. Ships cost 1/2/3/4 SP depending on hull size; all weapons and fighters cost 1 SP with 50% bonus XP.""
 SetTextHighlightColors h story story story story story story
 SetTextHighlights ""five times""  1 2 3 4 1 ""50%""
 SetShortcut nex_blueprintSwapMenuReturn ""ESCAPE""","""Ah, the VIP service? Sure, let me send you our selection.""","nex_blueprintSwapCustomList:Make a custom order
@@ -1555,6 +1555,9 @@ SetTooltip nex_outpostPreview ""This location will be unlikely to be found again
 nex_outpostOptionDeepSpace,PopulateOptions,"$nex_canMine
 Nex_PlayerOutpost isDeepSpace","SetEnabled nex_outpostPreview false
 SetTooltip nex_outpostPreview ""Cannot be built in deep space locations.""",,,
+nex_outpostOptionClaimed,PopulateOptions,"$nex_canMine
+Nex_PlayerOutpost isCoreWorldsForbidden","SetEnabled nex_outpostPreview false
+SetTooltip nex_outpostPreview ""This system is claimed by another faction, and the resulting activity will likely result in your outpost being found and looted.""",,,
 nex_outpostPreview,DialogOptionSelected,$option == nex_outpostPreview,"Nex_PlayerOutpost buildInfo
 FireAll Nex_OutpostOption","You can build an automated outpost here. It will automatically stock supplies and fuel for you to take, and can be used as storage.",,
 nex_outpostBuildOption,Nex_OutpostOption,,"SetEnabled nex_outpostBuildStart true
