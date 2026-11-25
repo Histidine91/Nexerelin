@@ -2,6 +2,7 @@ package exerelin.campaign.abilities
 
 import com.fs.starfarer.api.Global
 import com.fs.starfarer.api.campaign.SectorEntityToken
+import com.fs.starfarer.api.campaign.comm.CommMessageAPI
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin
 import com.fs.starfarer.api.impl.campaign.abilities.BaseToggleAbility
 import com.fs.starfarer.api.impl.campaign.ids.Commodities
@@ -156,7 +157,7 @@ class AutoMineAbility : BaseToggleAbility() {
             message.addLine(String.format(getString("abilityBulletAccidents"), accidents.toString()), textCol, accidentsHl.toTypedArray(), *highlightColors.toTypedArray())
         }
 
-        Global.getSector().intelManager.addIntel(message)
+        Global.getSector().campaignUI.addMessage(message, CommMessageAPI.MessageClickAction.CARGO_TAB)
         return message
     }
 
