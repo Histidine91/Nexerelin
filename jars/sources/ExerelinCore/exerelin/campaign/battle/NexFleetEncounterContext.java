@@ -65,7 +65,7 @@ public class NexFleetEncounterContext extends FleetEncounterContext {
 			return result;
 		}
 		
-		if (!SWPModPlugin.Setting_IBBAlwaysRecover) {
+		if (!SWPModPlugin.isIBBAlwaysRecover()) {
 			return result;
 		}
 		
