@@ -71,6 +71,17 @@ open class NexRouteManager : RouteManager() {
             }
             Global.getSector().memoryWithoutUpdate[KEY] = nexMan
         }
+
+        @JvmStatic fun createManagerIfNeeded() : NexRouteManager {
+            val test = Global.getSector().memoryWithoutUpdate[KEY]
+            if (test is NexRouteManager) {
+                return test
+            }
+
+            val manager = NexRouteManager()
+            Global.getSector().memoryWithoutUpdate[KEY] = manager
+            return manager
+        }
     }
 
     var fleetToRoute = HashMap<CampaignFleetAPI, RouteData?>()

@@ -647,6 +647,8 @@ public class ExerelinModPlugin extends BaseModPlugin
             data.selectedFactionForBackground = null;
         }
 
+        NexRouteManager.createManagerIfNeeded();
+
         for (QuestChainSkipEntry chain : QuestChainSkipEntry.getEntries()) {
             chain.onNewGame();
         }
