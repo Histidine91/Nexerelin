@@ -3,6 +3,7 @@ package com.fs.starfarer.api.impl.campaign.rulecmd.newgame;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
+import com.fs.starfarer.api.campaign.rules.MemKeys;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
@@ -39,9 +40,12 @@ public class Nex_NGCarePackage extends BaseCommandPlugin {
                 dialog.getVisualPanel().showCore(CoreUITabId.CARGO, getPlayerHome(), new NexUtilsGUI.NullCoreInteractionListener());
                 return true;
             case "spawnAtCurrentLocation":
-                SectorEntityToken token = dialog.getInteractionTarget();
-                Global.getSector().addScript(new StartSetupPostTimePass.CreateCarePackageScript(token));
-                return true;
+                if (memoryMap.get(MemKeys.GLOBAL).getBoolean(StartSetupPostTimePass.MEM_KEY_CARE_PACKAGE)) {
+                    SectorEntityToken token = dialog.getInteractionTarget();
+                    Global.getSector().addScript(new StartSetupPostTimePass.CreateCarePackageScript(token));
+                    return true;
+                }
+                return false;
         }
 
         return false;
