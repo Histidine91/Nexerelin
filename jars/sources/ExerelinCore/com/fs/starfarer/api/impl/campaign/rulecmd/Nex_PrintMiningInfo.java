@@ -26,6 +26,7 @@ import java.text.MessageFormat;
 import java.util.*;
 import java.util.List;
 
+// Superseded by Nex_PrintMiningInfoV2
 @Deprecated
 public class Nex_PrintMiningInfo extends BaseCommandPlugin {
 

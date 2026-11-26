@@ -19,6 +19,9 @@ import second_in_command.specs.SCSpecStore
  * Handles stuff for Second in Command mod by Lukas04
  */
 object NexUtilsSIC {
+
+    // This requires replicating too much of NPCOfficerGenerator.generateRandom()
+    // ask Lukas to give them its own method later
     @JvmStatic
     fun generateRandomXOs(data: SCData, fleet: CampaignFleetAPI, numAptitudes : Int, numSkills: Int) {
 
