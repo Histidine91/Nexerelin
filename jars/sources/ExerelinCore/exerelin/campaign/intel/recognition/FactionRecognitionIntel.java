@@ -522,7 +522,7 @@ public class FactionRecognitionIntel extends BaseEventIntel implements ColonyPla
         // guess we'll have to replicate the entire super method aaaaaahhh
 
         uiWidth = width;
-        float ttWidth = getBarWidth() + 50;
+        float ttWidth = getBarWidth() + 64;
 
         TooltipMakerAPI main = panel.createUIElement(ttWidth, height, true);
 
