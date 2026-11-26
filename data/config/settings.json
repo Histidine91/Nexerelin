@@ -2,7 +2,7 @@
 	#########################################################
 	# vanilla overrides
 	"colonyOverMaxPenalty":1,			# default 2
-	"industryRefundFraction":0.4,		# default 0.75
+	"industryRefundFraction":0.5,		# default 0.75
 	#"raidCooldownDays":3,				# default 1
 	
 	"pirateBaseBounty1":80000,			# default 40000,
