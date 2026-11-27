@@ -58,7 +58,7 @@ public class Tutorial extends CustomStart {
 			}
 		});
 		
-		data.setWithTimePass(false);
+		//data.setWithTimePass(false);  // since vanilla tutorial now starts in March like everything else
 		
 		FireBest.fire(null, dialog, memoryMap, "ExerelinNGCStep3");
 	}
