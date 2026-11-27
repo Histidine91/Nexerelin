@@ -33,6 +33,7 @@ import com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.StarSystem
 import com.fs.starfarer.api.impl.campaign.submarkets.StoragePlugin;
 import com.fs.starfarer.api.impl.campaign.terrain.HyperspaceTerrainPlugin;
 import com.fs.starfarer.api.impl.codex.CodexDataV2;
+import com.fs.starfarer.api.ui.HintPanelAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.thoughtworks.xstream.XStream;
@@ -623,6 +624,10 @@ public class ExerelinModPlugin extends BaseModPlugin
     @Override
     public void onNewGame() {
         log.info("New game");
+
+        // workaround for tutorial hints persisting into new runs
+        HintPanelAPI hints = Global.getSector().getCampaignUI().getHintPanel();
+        if (hints != null) hints.clearHints(false);
 
         isNewGame = true;
         //ExerelinSetupData.resetInstance();
