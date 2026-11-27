@@ -168,11 +168,11 @@ public class StartSetupPostTimePass {
 		if (isPlayer && !freeStart) {
 			useCarePackage = true;
 		}
-		//if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$nex_tutorialStart"))
-		//	useCarePackage = false;
 
 		Global.getSector().getMemoryWithoutUpdate().set(MEM_KEY_CARE_PACKAGE, true);
 
+		if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$nex_tutorialStart"))
+			useCarePackage = false;
 
 		// remove debt in own faction start
 		if (isPlayer && !freeStart) {
