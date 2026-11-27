@@ -67,7 +67,9 @@ public class NexCoreLifecyclePlugin extends CoreLifecyclePluginImpl {
 			listeners.addListener(new TestIndustryOptionProvider(), true);
 		}
 
-		listeners.addListener(new DomainGradePartsPlugin(), true);
+		if (!listeners.hasListenerOfClass(DomainGradePartsPlugin.class)) {
+			listeners.addListener(new DomainGradePartsPlugin(), true);
+		}
 
 		if (!listeners.hasListenerOfClass(StandardGroundRaidObjectivesCreator.class)) {
 			listeners.addListener(new StandardGroundRaidObjectivesCreator(), true);
