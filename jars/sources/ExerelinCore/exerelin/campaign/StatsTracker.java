@@ -159,6 +159,7 @@ public class StatsTracker extends BaseCampaignEventListener implements ColonyPla
         float numAvgKids = MathUtils.getRandomNumberInRange(0f, 1.5f) + MathUtils.getRandomNumberInRange(0f, 1.5f);
         if (faction.equals("templars"))   // High-ranking Templars (including those who'd get to serve on a ship) have large (adopted) families
             numAvgKids = MathUtils.getRandomNumberInRange(0f, 5f) + MathUtils.getRandomNumberInRange(0f, 5f);
+        numAvgKids /= 2;    // say average family has two kids, killing one crewmember = 1 orphan on average
         orphansMade += crew * numAvgKids;
     }
     
