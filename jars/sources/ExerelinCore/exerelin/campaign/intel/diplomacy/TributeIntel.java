@@ -128,8 +128,6 @@ public class TributeIntel extends TimedDiplomacyIntel {
 			ButtonAPI button = info.addButton(StringHelper.getString("cancel", true), BUTTON_REJECT,
 					base, dark, (int)(width), 20f, opad);
 		} else {
-			info.addSectionHeading(StringHelper.getString("result", true), base, dark, Alignment.MID, opad);
-
 			switch (status) {
 				case REJECTED:
 					info.addPara(StringHelper.getStringAndSubstituteToken("nex_tribute",
