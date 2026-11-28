@@ -85,7 +85,7 @@ public class NexWarSimScript {
     }
 
     /**
-     * Resolves an action in the current location, damaging all participants (fleets and routes) proportionally. Logic largely taken from
+     * Resolves an action in the current location, damaging all participants (fleets and routes) proportionally. Logic largely taken from {@code BattleAutoresolverPluginImpl}.
      * @return True if side 1 won, False if side 2 won, null for an undefined result (currently it should not do this)
      */
     public Boolean resolveActionImpl() {
@@ -354,9 +354,7 @@ public class NexWarSimScript {
         for (CampaignFleetAPI fleet : loc.getFleets()) {
             if (!willFactionSideWithUs(fleet.getFaction(), faction, enemy)) continue;
             if (fleet.isStationMode()) continue;
-            if (fleet.getMemoryWithoutUpdate().getBoolean(MemFlags.MEMORY_KEY_TRADE_FLEET)) continue;
-            if (fleet.getMemoryWithoutUpdate().getBoolean(MemFlags.MEMORY_KEY_SMUGGLER)) continue;
-            if (fleet.isPlayerFleet()) continue;
+            if (!canParticipate(fleet)) continue;
             report.addEntry(new FactionStrengthReportEntry(fleet));
 
             seenFleets.add(fleet);

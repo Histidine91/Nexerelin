@@ -343,11 +343,6 @@ public class InvActionStage extends ActionStage implements FleetActionDelegate {
 	
 	protected void autoresolve() {
 		log.info("Autoresolving invasion action vs. " + target.getId());
-		float str = NexWarSimScript.getFactionAndAlliedStrength(intel.getFaction(), getTarget().getFaction(), getTarget().getStarSystem());
-		float enemyStr = NexWarSimScript.getFactionAndAlliedStrength(getTarget().getFaction(), intel.getFaction(), getTarget().getStarSystem());
-
-		log.info(String.format("Our strength (%s): %.2f, their strength (%s) %.2f",
-				intel.getFaction().getDisplayName(), str, getTarget().getFaction().getDisplayName(), enemyStr));
 
 		boolean result = NexWarSimScript.createAndExecute(getTarget().getStarSystem(), intel.getFaction(), getTarget().getFaction(), getTarget(), new Random());
 		if (!result) {
