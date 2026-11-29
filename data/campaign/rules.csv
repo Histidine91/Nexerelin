@@ -222,6 +222,10 @@ Nex_NGCStartResources createOptions
 SetShortcut nex_NGCStartBack ESCAPE",,"nex_NGCStartAgent:Agent (20,000 credits, level 1)
 nex_NGCStartSpecialAgent:Special Agent (75,000 credits, level 3)
 nex_NGCCustomResourcesStart:Custom...",
+nex_NGCBackFromBackgroundSkipStartingResources,ExerelinNGCStep4,"$option == nex_NGCBackgroundGoBack
+!Nex_NGCCustomStart isConfigStartingResources","$option = nex_NGCStartBack 0
+FireBest NewGameOptionSelected",,,
+,,,,,,
 nex_NGCStep4Reroll,NewGameOptionSelected,$option == nex_NGCStep4FleetReroll,"NGCClearStartingGear
 Nex_NGCStartResources reroll
 NGCAddStartingShipsByFleetType $nex_lastSelectedFleetType

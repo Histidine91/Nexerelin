@@ -26,6 +26,7 @@
 			#"factionId":"player",	# for display purposes only, actual starting faction is set in script
 			#"requiredModId":"nexerelin",
 			#"randomSector":0,	# 0 = works in both; 1 = random only, -1 = non-random only 
+			"configStartingResources":false,	# show the starting credits/XP/officers screen?
 		},
 		#{
 		#	"id":"derelictFleet",

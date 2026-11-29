@@ -17,6 +17,8 @@ public class Nex_NGCMisc extends BaseCommandPlugin {
         switch (arg) {
             case "showFleet":
                 CharacterCreationData ccd = (CharacterCreationData) memoryMap.get(MemKeys.LOCAL).get("$characterData");
+                if (ccd.getStartingShips().isEmpty()) return false; // nothing to show
+
                 NGCAddStartingShipsByFleetType.generateFleetFromVariantIds(dialog, ccd,
                         memoryMap.get(MemKeys.LOCAL).getString("$nex_lastSelectedFleetType"), ccd.getStartingShips(), true);
                 return true;

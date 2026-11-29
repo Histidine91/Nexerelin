@@ -52,6 +52,8 @@ public class Nex_NGCCustomStart extends PaginatedOptionsPlus {
 			case "unset":
 				unsetCustomStart(memoryMap);
 				return true;
+			case "isConfigStartingResources":
+				return doesCustomStartHaveStartingRes(memoryMap.get(MemKeys.LOCAL).getString("$nex_customStart"));
 		}
 		
 		return false;
@@ -79,6 +81,13 @@ public class Nex_NGCCustomStart extends PaginatedOptionsPlus {
 		data.setWithTimePass(true);
 		
 		memoryMap.get(MemKeys.LOCAL).unset("$nex_customStart");
+	}
+
+	public static boolean doesCustomStartHaveStartingRes(String id) {
+		if (id == null) return true;
+		CustomStartDef def = CustomStartDefs.getStartDef(id);
+		if (def == null) return true;
+		return def.configStartingResources;
 	}
 	
 	@Override

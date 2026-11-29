@@ -62,7 +62,7 @@ public class CustomStartDefs {
 			def.difficulty = defJson.optString("difficulty", StringHelper.getString("unknown"));
 			def.factionId = defJson.optString("factionId", Factions.PLAYER);
 			def.randomSector = defJson.optInt("randomSector", 0);
-			//def.configStartingResources = defJson.optBoolean("configStartingResources", true);
+			def.configStartingResources = defJson.optBoolean("configStartingResources", true);
 			
 			addCustomStart(def);
 		}
@@ -118,7 +118,7 @@ public class CustomStartDefs {
 		public String className;
 		public String requiredModId;
 		public int randomSector;
-		//public boolean configStartingResources = true;
+		public boolean configStartingResources = true;
 		
 		public CustomStartDef(String id, String name, String desc, String className) {
 			this.id = id;
