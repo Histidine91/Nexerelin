@@ -7,9 +7,9 @@
 	{
 		"major":0,
 		"minor":12,
-		"patch":"3"
+		"patch":"3b"
 	},
 	"starsectorVersion":"0.98.5a-RC8",
-	"directDownloadURL":"https://github.com/Histidine91/Nexerelin/releases/download/v0.12.3/Nexerelin_0.12.3.zip",
+	"directDownloadURL":"https://github.com/Histidine91/Nexerelin/releases/download/v0.12.3b/Nexerelin_0.12.3b.zip",
 	"changelogURL":"https://raw.githubusercontent.com/Histidine91/Nexerelin/release/changelog.txt"
 }
