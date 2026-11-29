@@ -827,7 +827,7 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 		}
 		@Override
 		public boolean withQuantityLimits() {
-			return false;
+			return true;
 		}
 		@Override
 		public boolean isUseCreditSign() {
@@ -839,10 +839,20 @@ public class Nex_BlueprintSwap extends PaginatedOptionsPlus {
 			float value = 0;
 
 			if (item instanceof ShipHullSpecAPI ship) {
-				value = getBlueprintPointValue(Items.SHIP_BP, ship.getHullId(), true);
+				String id = Items.SHIP_BP;
+				if (ship.hasTag("tiandong_retrofit")) {
+					id = "tiandong_retrofit_bp";
+				} else if (ship.hasTag("roider_retrofit")) {
+					id = "roider_retrofit_bp";
+				}
+				value = getBlueprintPointValue(id, ship.getHullId(), true);
 			}
-			if (item instanceof FighterWingSpecAPI fighter) {
-				value = getBlueprintPointValue(Items.FIGHTER_BP, fighter.getId(), true);
+			if (item instanceof FighterWingSpecAPI wing) {
+				String id = Items.FIGHTER_BP;
+				if (wing.hasTag("tiandong_retrofit")) {
+					id = "tiandong_retrofit_fighter_bp";
+				}
+				value = getBlueprintPointValue(id, wing.getId(), true);
 			}
 			if (item instanceof WeaponSpecAPI weapon) {
 				value = getBlueprintPointValue(Items.WEAPON_BP, weapon.getWeaponId(), true);

@@ -3382,6 +3382,8 @@
 		"tooltip_colonizeOutsideCore":"",
 		"name_colonyExpeditionsOnlyAfterGalatia":"Colony expeditions only after Galatia",
 		"tooltip_colonyExpeditionsOnlyAfterGalatia":"Disables NPC colony expedition until after the player completes the quest \"At The Gates\".",
+		"name_onlyColonizeClaimedSystems":"NPC factions only colonize systems they claim",
+		"tooltip_onlyColonizeClaimedSystems":"",
 		"name_specialForcesPointMult":"Special task group point mult",
 		"tooltip_specialForcesPointMult":"Controls the rate at which NPC special task groups spawn and are replaced.",
 		"name_specialForcesSizeMult":"Special task group size mult",

@@ -949,9 +949,9 @@ AddTextSmall ""You have $nex_BPSwap_pointsStr points.""
 SetTextHighlights $nex_BPSwap_pointsStr
 ShowPersonVisual","""Thank you for your business.""",,
 nex_blueprintSwapExit,DialogOptionSelected,$option == nex_blueprintSwapExit,FireAll PopulateOptions,,,
-nex_blueprintSwapCustom,DialogOptionSelected,$option == nex_blueprintSwapCustom,"AddTextSmall ""This lets you pick a specific blueprint. Each item costs five times the usual blueprint point cost. Ships cost 1/2/3/4 SP depending on hull size; all weapons and fighters cost 1 SP with 50% bonus XP.""
+nex_blueprintSwapCustom,DialogOptionSelected,$option == nex_blueprintSwapCustom,"AddTextSmall ""This lets you pick a specific blueprint. Each item costs five times the usual blueprint point cost. Ships cost 1/2/3/4 SP depending on hull size; all weapons and fighters cost half an SP by using bonus XP.""
 SetTextHighlightColors h story story story story story story
-SetTextHighlights ""five times""  1 2 3 4 1 ""50%""
+SetTextHighlights ""five times""  1 2 3 4 ""half""
 SetShortcut nex_blueprintSwapMenuReturn ""ESCAPE""","""Ah, the VIP service? Sure, let me send you our selection.""","nex_blueprintSwapCustomList:Make a custom order
 nex_blueprintSwapMenuReturn:Go back",
 nex_blueprintSwapCustomPrompt,DialogOptionSelected,$option == nex_blueprintSwapCustomList,Nex_BlueprintSwap showCustomMenu,,,

@@ -376,7 +376,7 @@ public class InvasionRound {
 			{
 				float deathsInflicted = defStrength;
 				float numAvgKids = MathUtils.getRandomNumberInRange(0f, 1.5f) + MathUtils.getRandomNumberInRange(0f, 1.5f);
-				StatsTracker.getStatsTracker().modifyOrphansMade((int)(deathsInflicted * numAvgKids));
+				StatsTracker.getStatsTracker().modifyOrphansMade((int)(deathsInflicted * numAvgKids/2));
 			}
 		}
 		

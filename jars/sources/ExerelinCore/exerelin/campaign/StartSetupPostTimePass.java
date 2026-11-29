@@ -169,7 +169,7 @@ public class StartSetupPostTimePass {
 			useCarePackage = true;
 		}
 
-		Global.getSector().getMemoryWithoutUpdate().set(MEM_KEY_CARE_PACKAGE, true);
+		Global.getSector().getMemoryWithoutUpdate().set(MEM_KEY_CARE_PACKAGE, useCarePackage);
 
 		if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$nex_tutorialStart"))
 			useCarePackage = false;
