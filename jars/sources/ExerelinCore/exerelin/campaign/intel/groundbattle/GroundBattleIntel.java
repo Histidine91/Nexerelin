@@ -4,7 +4,6 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.ReputationActionResponsePlugin.ReputationAdjustmentResult;
 import com.fs.starfarer.api.campaign.ai.CampaignFleetAIAPI;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.MarketConditionAPI;
@@ -2743,9 +2742,8 @@ public class GroundBattleIntel extends BaseIntelPlugin implements
 	// other stuff
 	
 	public static GroundBattleIntel getOngoing(MarketAPI market) {
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(GroundBattleIntel.class))
+		for (GroundBattleIntel gbi : NexUtils.getCurrentAndQueuedIntelOfClass(GroundBattleIntel.class))
 		{
-			GroundBattleIntel gbi = (GroundBattleIntel)intel;
 			if (gbi.market == market && !gbi.isEnding() && !gbi.isEnded())
 				return gbi;
 		}
@@ -2754,9 +2752,8 @@ public class GroundBattleIntel extends BaseIntelPlugin implements
 	
 	public static List<GroundBattleIntel> getOngoing() {
 		List<GroundBattleIntel> results = new ArrayList<>();
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(GroundBattleIntel.class))
+		for (GroundBattleIntel gbi : NexUtils.getCurrentAndQueuedIntelOfClass(GroundBattleIntel.class))
 		{
-			GroundBattleIntel gbi = (GroundBattleIntel)intel;
 			if (!gbi.isEnding() && !gbi.isEnded() && gbi.getOutcome() == null)
 				results.add(gbi);
 		}

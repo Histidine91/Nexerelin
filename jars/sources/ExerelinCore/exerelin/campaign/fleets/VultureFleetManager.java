@@ -4,7 +4,6 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.ai.CampaignFleetAIAPI.EncounterOption;
 import com.fs.starfarer.api.campaign.ai.ModularFleetAIAPI;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
@@ -28,6 +27,7 @@ import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
 import exerelin.plugins.ExerelinModPlugin;
+import exerelin.utilities.NexUtils;
 import exerelin.utilities.NexUtilsFaction;
 import exerelin.utilities.NexUtilsFleet;
 import org.apache.log4j.Logger;
@@ -379,9 +379,8 @@ public class VultureFleetManager extends DisposableFleetManager
 	}
 	
 	public static boolean hasOngoingRaids(LocationAPI loc) {
-		List<IntelInfoPlugin> raids = Global.getSector().getIntelManager().getIntel(RaidIntel.class);
-		for (IntelInfoPlugin intel : raids) {
-			RaidIntel raid = (RaidIntel)intel;
+		List<RaidIntel> raids = NexUtils.getCurrentAndQueuedIntelOfClass(RaidIntel.class);
+		for (RaidIntel raid : raids) {
 			if (raid.getSystem() != loc)
 				continue;
 			// only ongoing raids
@@ -413,10 +412,9 @@ public class VultureFleetManager extends DisposableFleetManager
 	protected int getDesiredNumFleetsForSpawnLocation() {
 		
 		// Based on number of raids happening
-		List<IntelInfoPlugin> raids = Global.getSector().getIntelManager().getIntel(RaidIntel.class);
+		List<RaidIntel> raids = NexUtils.getCurrentAndQueuedIntelOfClass(RaidIntel.class);
 		float raidFactor = 0;
-		for (IntelInfoPlugin intel : raids) {
-			RaidIntel raid = (RaidIntel)intel;
+		for (RaidIntel raid : raids) {
 			if (raid.getFaction().isHostileTo(Factions.INDEPENDENT)) continue;
 			if (raid.isEnding() || raid.isEnded()) continue;
 			if (raid.getSystem() != currSpawnLoc) continue;

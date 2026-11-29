@@ -3,12 +3,12 @@ package exerelin.campaign.intel.bases;
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.intel.bases.LuddicPathBaseIntel;
 import com.fs.starfarer.api.impl.campaign.intel.bases.LuddicPathBaseManager;
 import com.fs.starfarer.api.impl.campaign.intel.bases.LuddicPathCellsIntel;
 import exerelin.campaign.SectorManager;
+import exerelin.utilities.NexUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,14 +44,12 @@ public class Nex_LuddicPathBaseManager extends LuddicPathBaseManager {
 				Global.getSector().addScript(manager);
 
 				// migrate existing cells to new script
-				for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(LuddicPathCellsIntel.class)) {
-					LuddicPathCellsIntel cell = (LuddicPathCellsIntel) intel;
+				for (LuddicPathCellsIntel cell : NexUtils.getCurrentAndQueuedIntelOfClass(LuddicPathCellsIntel.class)) {
 					manager.cells.put(cell.getMarket(), cell);
 				}
 
 				// migrate the existing bases to new script
-				for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(LuddicPathBaseIntel.class)) {
-					LuddicPathBaseIntel base = (LuddicPathBaseIntel)intel;
+				for (LuddicPathBaseIntel base : NexUtils.getCurrentAndQueuedIntelOfClass(LuddicPathBaseIntel.class)) {
 					manager.getActive().add(base);
 				}
 				break;

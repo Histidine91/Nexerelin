@@ -327,8 +327,7 @@ public class ExerelinModPlugin extends BaseModPlugin
 
                 Global.getSector().removeScript(script);
                 List<LuddicPathCellsIntel> validCells = ((Nex_LuddicPathBaseManager)LuddicPathBaseManager.getInstance()).getCells();
-                for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(LuddicPathCellsIntel.class)) {
-                    LuddicPathCellsIntel cell = (LuddicPathCellsIntel) intel;
+                for (LuddicPathCellsIntel cell : NexUtils.getCurrentAndQueuedIntelOfClass(LuddicPathCellsIntel.class)) {
                     if (!validCells.contains(cell)) cell.endImmediately();
                 }
 
@@ -342,8 +341,7 @@ public class ExerelinModPlugin extends BaseModPlugin
 
                 Nex_LuddicPathBaseManager manager = new Nex_LuddicPathBaseManager();
                 // migrate the existing bases to new script
-                for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(LuddicPathBaseIntel.class)) {
-                    LuddicPathBaseIntel base = (LuddicPathBaseIntel)intel;
+                for (LuddicPathBaseIntel base : NexUtils.getCurrentAndQueuedIntelOfClass(LuddicPathBaseIntel.class)) {
                     manager.getActive().add(base);
                 }
 

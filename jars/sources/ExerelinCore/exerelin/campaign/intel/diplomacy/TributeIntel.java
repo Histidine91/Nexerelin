@@ -3,7 +3,6 @@ package exerelin.campaign.intel.diplomacy;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.MarketConditionAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
@@ -14,6 +13,7 @@ import com.fs.starfarer.api.util.Misc;
 import exerelin.campaign.DiplomacyManager;
 import exerelin.campaign.PlayerFactionStore;
 import exerelin.campaign.econ.TributeCondition;
+import exerelin.utilities.NexUtils;
 import exerelin.utilities.NexUtilsFaction;
 import exerelin.utilities.NexUtilsReputation;
 import exerelin.utilities.StringHelper;
@@ -330,18 +330,11 @@ public class TributeIntel extends TimedDiplomacyIntel {
 	}
 	
 	public static boolean hasOngoingIntel(MarketAPI market) {
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(TributeIntel.class)) {
-			TributeIntel ti = (TributeIntel)intel;
-			if (ti.isEnding() || ti.isEnded()) continue;
-			if (ti.market == market)
-				return true;
-		}
-		return false;
+		return getOngoingIntel(market) != null;
 	}
 	
 	public static TributeIntel getOngoingIntel(MarketAPI market) {
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(TributeIntel.class)) {
-			TributeIntel ti = (TributeIntel)intel;
+		for (TributeIntel ti  : NexUtils.getCurrentAndQueuedIntelOfClass(TributeIntel.class)) {
 			if (ti.isEnding() || ti.isEnded()) continue;
 			if (ti.market == market)
 				return ti;

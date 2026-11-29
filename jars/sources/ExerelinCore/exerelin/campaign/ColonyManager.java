@@ -5,7 +5,6 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.comm.CommMessageAPI;
 import com.fs.starfarer.api.campaign.comm.CommMessageAPI.MessageClickAction;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.econ.*;
 import com.fs.starfarer.api.campaign.econ.MonthlyReport.FDNode;
 import com.fs.starfarer.api.campaign.listeners.ColonyPlayerHostileActListener;
@@ -59,8 +58,8 @@ import org.json.JSONArray;
 import org.lazywizard.lazylib.MathUtils;
 
 import java.awt.*;
-import java.util.List;
 import java.util.*;
+import java.util.List;
 
 import static com.fs.starfarer.api.util.Misc.getImmigrationPlugin;
 
@@ -994,8 +993,7 @@ public class ColonyManager extends BaseCampaignEventListener implements EveryFra
 	 */
 	public Set<PlanetAPI> getExistingColonyTargets() {
 		Set<PlanetAPI> targets = new HashSet<>();
-		for (IntelInfoPlugin intRaw : Global.getSector().getIntelManager().getIntel(ColonyExpeditionIntel.class)) {
-			ColonyExpeditionIntel intel = (ColonyExpeditionIntel)intRaw;
+		for (ColonyExpeditionIntel intel : NexUtils.getCurrentAndQueuedIntelOfClass(ColonyExpeditionIntel.class)) {
 			if (intel.isEnding() || intel.isEnded()) continue;
 			targets.add(intel.getTargetPlanet());
 		}

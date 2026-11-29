@@ -5,7 +5,6 @@ import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.campaign.LocationAPI;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
@@ -18,6 +17,7 @@ import com.fs.starfarer.api.util.WeightedRandomPicker;
 import exerelin.campaign.AllianceManager;
 import exerelin.campaign.intel.specialforces.SpecialForcesIntel;
 import exerelin.plugins.ExerelinModPlugin;
+import exerelin.utilities.NexUtils;
 import exerelin.utilities.StringHelper;
 import lombok.Getter;
 import lombok.Setter;
@@ -377,8 +377,7 @@ public class NexWarSimScript {
 
         if (!includeSFNotInLoc) return report;
 
-        for (IntelInfoPlugin iip : Global.getSector().getIntelManager().getIntel(SpecialForcesIntel.class)) {
-            SpecialForcesIntel sf = (SpecialForcesIntel)iip;
+        for (SpecialForcesIntel sf : NexUtils.getCurrentAndQueuedIntelOfClass(SpecialForcesIntel.class)) {
             RouteData route = sf.getRoute();
             CampaignFleetAPI fleet = route.getActiveFleet();
             if (seenFleets.contains(fleet) || seenRoutes.contains(route)) {

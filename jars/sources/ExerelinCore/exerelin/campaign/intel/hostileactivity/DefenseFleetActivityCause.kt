@@ -11,6 +11,8 @@ import com.fs.starfarer.api.impl.campaign.intel.events.HostileActivityEventIntel
 import com.fs.starfarer.api.ui.TooltipMakerAPI
 import com.fs.starfarer.api.ui.TooltipMakerAPI.TooltipCreator
 import exerelin.campaign.intel.defensefleet.DefenseFleetIntel
+import exerelin.utilities.NexUtils
+import exerelin.utilities.NexUtilsFleet
 import kotlin.math.roundToInt
 
 class DefenseFleetActivityCause(intel: HostileActivityEventIntel?) : BaseHostileActivityCause2(intel) {
@@ -55,8 +57,7 @@ class DefenseFleetActivityCause(intel: HostileActivityEventIntel?) : BaseHostile
 
     protected fun getActiveDefenseFleets(system : StarSystemAPI?) : List<DefenseFleetIntel> {
         val results = ArrayList<DefenseFleetIntel>();
-        for (intel : IntelInfoPlugin in Global.getSector().intelManager.getIntel(DefenseFleetIntel :: class.java)) {
-            val dfi = intel as DefenseFleetIntel
+        for (dfi : DefenseFleetIntel in NexUtils.getCurrentAndQueuedIntelOfClass(DefenseFleetIntel :: class.java)) {
             if (dfi.isEnding || dfi.isEnded) continue
             if (system != null && dfi.target.starSystem != system) continue
             if (dfi.currentStage != dfi.getStageIndex(dfi.actionStage)) continue;   // not yet reached action stage

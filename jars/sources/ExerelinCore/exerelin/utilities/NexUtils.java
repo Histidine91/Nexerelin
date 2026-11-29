@@ -2,6 +2,7 @@ package exerelin.utilities;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.HasMemory;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
@@ -81,6 +82,13 @@ public class NexUtils
 		}
 		//return (int) Global.getSettings().getFloat("storyPointsPerLevel");
 		return Global.getSettings().getLevelupPlugin().getStoryPointsPerLevel();
+	}
+
+	public static <T extends IntelInfoPlugin> List<T> getCurrentAndQueuedIntelOfClass(Class<T> clazz) {
+		List<T> results = new ArrayList<>();
+		results.addAll(Global.getSector().getIntelManager().getIntel(clazz).stream().map(it -> (T)it).toList());
+		results.addAll(Global.getSector().getIntelManager().getCommQueue(clazz).stream().map(it -> (T)it).toList());
+		return results;
 	}
 
 

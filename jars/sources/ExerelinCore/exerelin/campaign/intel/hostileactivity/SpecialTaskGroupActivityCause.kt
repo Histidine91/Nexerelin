@@ -12,6 +12,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI
 import com.fs.starfarer.api.ui.TooltipMakerAPI.TooltipCreator
 import com.fs.starfarer.api.util.Misc
 import exerelin.campaign.intel.specialforces.SpecialForcesIntel
+import exerelin.utilities.NexUtils
 import exerelin.utilities.NexUtilsFleet
 import org.lwjgl.util.vector.Vector2f
 import kotlin.math.roundToInt
@@ -58,8 +59,7 @@ class SpecialTaskGroupActivityCause(intel: HostileActivityEventIntel?) : BaseHos
 
     protected fun getActiveSFFleets(system : StarSystemAPI?, playerOnly : Boolean) : List<SpecialForcesIntel> {
         val results = ArrayList<SpecialForcesIntel>();
-        for (intel : IntelInfoPlugin in Global.getSector().intelManager.getIntel(SpecialForcesIntel :: class.java)) {
-            val sf = intel as SpecialForcesIntel
+        for (sf : SpecialForcesIntel in NexUtils.getCurrentAndQueuedIntelOfClass(SpecialForcesIntel :: class.java)) {
             if (sf.isEnding || sf.isEnded) continue
             if (system != null && !isNear(sf.route.interpolatedHyperLocation, system.location)) continue
             if (playerOnly && !sf.isPlayer) continue;

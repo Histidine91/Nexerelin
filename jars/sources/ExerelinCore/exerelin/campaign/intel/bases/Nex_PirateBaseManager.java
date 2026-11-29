@@ -3,11 +3,11 @@ package exerelin.campaign.intel.bases;
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.intel.bases.PirateBaseIntel;
 import com.fs.starfarer.api.impl.campaign.intel.bases.PirateBaseManager;
 import exerelin.campaign.SectorManager;
+import exerelin.utilities.NexUtils;
 
 import java.util.List;
 
@@ -65,8 +65,7 @@ public class Nex_PirateBaseManager extends PirateBaseManager {
 
 				Nex_PirateBaseManager manager = new Nex_PirateBaseManager();
 				// migrate the existing bases to new script
-				for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(PirateBaseIntel.class)) {
-					PirateBaseIntel base = (PirateBaseIntel)intel;
+				for (PirateBaseIntel base : NexUtils.getCurrentAndQueuedIntelOfClass(PirateBaseIntel.class)) {
 					manager.getActive().add(base);
 				}
 

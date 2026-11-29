@@ -1,13 +1,7 @@
 package exerelin.campaign.intel;
 
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.CampaignFleetAPI;
-import com.fs.starfarer.api.campaign.CargoAPI;
-import com.fs.starfarer.api.campaign.CoreUITabId;
-import com.fs.starfarer.api.campaign.FactionAPI;
-import com.fs.starfarer.api.campaign.InteractionDialogAPI;
-import com.fs.starfarer.api.campaign.SectorEntityToken;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
+import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
@@ -20,10 +14,12 @@ import com.fs.starfarer.api.util.Misc;
 import exerelin.campaign.ColonyManager;
 import exerelin.campaign.InvasionRound;
 import exerelin.campaign.SectorManager;
-import exerelin.utilities.NexUtilsFaction;
 import exerelin.utilities.InvasionListener;
+import exerelin.utilities.NexUtils;
+import exerelin.utilities.NexUtilsFaction;
 import exerelin.utilities.StringHelper;
-import java.awt.Color;
+
+import java.awt.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -257,8 +253,7 @@ public class BuyColonyIntel extends BaseIntelPlugin implements InvasionListener 
 	}
 	
 	public static BuyColonyIntel getOngoingIntel(MarketAPI market) {
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(BuyColonyIntel.class)) {
-			BuyColonyIntel ti = (BuyColonyIntel)intel;
+		for (BuyColonyIntel ti  : NexUtils.getCurrentAndQueuedIntelOfClass(BuyColonyIntel.class)) {
 			if (ti.isEnding() || ti.isEnded()) continue;
 			if (ti.market == market)
 				return ti;

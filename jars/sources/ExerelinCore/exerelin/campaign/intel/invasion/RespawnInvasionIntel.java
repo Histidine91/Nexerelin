@@ -1,12 +1,11 @@
 package exerelin.campaign.intel.invasion;
 
-import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.FactionAPI;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import exerelin.campaign.fleets.InvasionFleetManager;
+import exerelin.utilities.NexUtils;
 import exerelin.utilities.StringHelper;
-import java.util.ArrayList;
+
 import java.util.List;
 
 public class RespawnInvasionIntel extends InvasionIntel {
@@ -46,11 +45,6 @@ public class RespawnInvasionIntel extends InvasionIntel {
 	}
 	
 	public static List<RespawnInvasionIntel> getOngoing() {
-		List<RespawnInvasionIntel> ongoing = new ArrayList<>();
-		List<IntelInfoPlugin> ongoingRaw = Global.getSector().getIntelManager().getIntel(RespawnInvasionIntel.class);
-		for (IntelInfoPlugin intel : ongoingRaw) {
-			ongoing.add((RespawnInvasionIntel)intel);
-		}
-		return ongoing;
+		return NexUtils.getCurrentAndQueuedIntelOfClass(RespawnInvasionIntel.class);
 	}
 }

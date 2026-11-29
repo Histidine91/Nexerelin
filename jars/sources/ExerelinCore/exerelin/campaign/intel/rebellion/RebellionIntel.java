@@ -3,7 +3,6 @@ package exerelin.campaign.intel.rebellion;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.CampaignEventListener.FleetDespawnReason;
-import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.listeners.FleetEventListener;
@@ -1842,8 +1841,7 @@ public class RebellionIntel extends BaseIntelPlugin implements InvasionListener,
 
 	// runcode exerelin.campaign.intel.rebellion.RebellionIntel.resetWarnings();
 	public static void resetWarnings() {
-		for (IntelInfoPlugin plugin : Global.getSector().getIntelManager().getIntel(RebellionIntel.class)) {
-			RebellionIntel rebel = (RebellionIntel)plugin;
+		for (RebellionIntel rebel : NexUtils.getCurrentAndQueuedIntelOfClass(RebellionIntel.class)) {
 			rebel.smugglerData.sentWarning = false;
 			rebel.suppressionData.sentWarning = false;
 		}
@@ -1851,14 +1849,8 @@ public class RebellionIntel extends BaseIntelPlugin implements InvasionListener,
 	
 	public static RebellionIntel getOngoingEvent(MarketAPI market)
 	{
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(RebellionIntel.class))
+		for (RebellionIntel reb : NexUtils.getCurrentAndQueuedIntelOfClass(RebellionIntel.class))
 		{
-			RebellionIntel reb = (RebellionIntel)intel;
-			if (!reb.isEnding() && !reb.isEnded() && reb.market == market) return reb;
-		}
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getCommQueue(RebellionIntel.class))
-		{
-			RebellionIntel reb = (RebellionIntel)intel;
 			if (!reb.isEnding() && !reb.isEnded() && reb.market == market) return reb;
 		}
 		return null;

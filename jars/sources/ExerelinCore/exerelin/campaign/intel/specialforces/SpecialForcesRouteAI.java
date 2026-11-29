@@ -29,10 +29,7 @@ import exerelin.campaign.intel.invasion.InvasionIntel;
 import exerelin.campaign.intel.raid.BaseStrikeIntel;
 import exerelin.campaign.intel.raid.NexRaidIntel;
 import exerelin.campaign.intel.satbomb.SatBombIntel;
-import exerelin.utilities.NexUtilsFaction;
-import exerelin.utilities.NexUtilsFleet;
-import exerelin.utilities.NexUtilsMarket;
-import exerelin.utilities.StringHelper;
+import exerelin.utilities.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.apache.log4j.Logger;
@@ -100,8 +97,7 @@ public class SpecialForcesRouteAI {
 	
 	// runcode exerelin.campaign.intel.specialforces.SpecialForcesRouteAI.debugMercy();
 	public static void debugMercy() {
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(OffensiveFleetIntel.class)) {
-			OffensiveFleetIntel raid = (OffensiveFleetIntel)intel;
+		for (OffensiveFleetIntel raid : NexUtils.getCurrentAndQueuedIntelOfClass(OffensiveFleetIntel.class)) {
 			log.info(raid.getName() + ": " + shouldShowPlayerMercy(raid));
 		}
 	}

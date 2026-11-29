@@ -1453,9 +1453,8 @@ public class SectorManager extends BaseCampaignEventListener implements EveryFra
     
     @Override
     public void reportPlayerMarketTransaction(PlayerMarketTransaction transaction) {
-        for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(RebellionIntel.class))
+        for (RebellionIntel rebel : NexUtils.getCurrentAndQueuedIntelOfClass(RebellionIntel.class))
         {
-            RebellionIntel rebel = (RebellionIntel)intel;
             rebel.reportPlayerMarketTransaction(transaction);
         }
     }

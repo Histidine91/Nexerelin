@@ -30,11 +30,8 @@ import exerelin.campaign.intel.diplomacy.DiplomacyIntel;
 import exerelin.campaign.intel.fleets.OffensiveFleetIntel;
 import exerelin.campaign.intel.groundbattle.GroundBattleIntel;
 import exerelin.plugins.ExerelinModPlugin;
-import exerelin.utilities.NexConfig;
-import exerelin.utilities.NexFactionConfig;
+import exerelin.utilities.*;
 import exerelin.utilities.NexFactionConfig.Morality;
-import exerelin.utilities.NexUtilsFaction;
-import exerelin.utilities.NexUtilsMarket;
 import lombok.Getter;
 import org.apache.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
@@ -692,8 +689,7 @@ public class DiplomacyBrain {
 
 	public Set<BaseIntelPlugin> getOffensivesToCheckWhenCeasefiring() {
 		Set<BaseIntelPlugin> raids = new LinkedHashSet<>();
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(OffensiveFleetIntel.class)) {
-			OffensiveFleetIntel ofi = (OffensiveFleetIntel)intel;
+		for (OffensiveFleetIntel ofi : NexUtils.getCurrentAndQueuedIntelOfClass(OffensiveFleetIntel.class)) {
 			if (!shouldCheckOffensiveForBlockCeasefire(ofi)) continue;
 			raids.add(ofi);
 		}
@@ -704,8 +700,7 @@ public class DiplomacyBrain {
 			raids.add(hii);
 		}
 
-		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(GroundBattleIntel.class)) {
-			GroundBattleIntel gbi = (GroundBattleIntel)intel;
+		for (GroundBattleIntel gbi : NexUtils.getCurrentAndQueuedIntelOfClass(GroundBattleIntel.class)) {
 			if (!shouldCheckOffensiveForBlockCeasefire(gbi)) continue;
 			raids.add(gbi);
 		}
