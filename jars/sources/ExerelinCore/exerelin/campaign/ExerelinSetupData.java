@@ -70,7 +70,7 @@ public class ExerelinSetupData
 	transient public String backgroundId = null;
 	transient public String selectedFactionForBackground = null;
 	public String backgroundIdForSelectorMemory = null;
-	public int enableCarePackage = 2;
+	public int enableCarePackage = 1;
 
 	/**
 	 * Replaced by quest-specific handling.
