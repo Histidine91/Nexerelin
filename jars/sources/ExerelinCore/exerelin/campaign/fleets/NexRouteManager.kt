@@ -50,10 +50,11 @@ open class NexRouteManager : RouteManager() {
             }
         }
 
-        @JvmStatic @Deprecated("No longer used, replacement of existing route manager is done via xalias") fun replaceExistingRouteManager() {
+        // Note: Will only be called if a route manager exists at game start, otherwise replacement is done on game load via xstream alias
+        @JvmStatic fun replaceExistingRouteManagerIfNeeded() : NexRouteManager {
             val nexMan = NexRouteManager()
             val existing = getInstance()
-            if (existing is NexRouteManager) return
+            if (existing is NexRouteManager) return existing
             log.info("Swapping out route manager")
             var existingRoutes = existing.routes
             for (existingRoute : RouteData in existingRoutes) {
@@ -70,12 +71,16 @@ open class NexRouteManager : RouteManager() {
                 nexMan.addToMap(route)
             }
             Global.getSector().memoryWithoutUpdate[KEY] = nexMan
+            return nexMan
         }
 
         @JvmStatic fun createManagerIfNeeded() : NexRouteManager {
             val test = Global.getSector().memoryWithoutUpdate[KEY]
             if (test is NexRouteManager) {
                 return test
+            }
+            else if (test != null) {
+                return replaceExistingRouteManagerIfNeeded()
             }
 
             val manager = NexRouteManager()
