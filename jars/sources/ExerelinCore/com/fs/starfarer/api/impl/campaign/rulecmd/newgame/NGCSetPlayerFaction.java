@@ -2,10 +2,6 @@ package com.fs.starfarer.api.impl.campaign.rulecmd.newgame;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.FactionAPI;
-import java.util.List;
-import java.util.Map;
-
-import exerelin.campaign.PlayerFactionStore;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.rules.MemKeys;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
@@ -16,9 +12,13 @@ import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.Token;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
 import exerelin.campaign.ExerelinSetupData;
+import exerelin.campaign.PlayerFactionStore;
 import exerelin.utilities.NexConfig;
 import exerelin.utilities.NexFactionConfig;
 import exerelin.utilities.StringHelper;
+
+import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public class NGCSetPlayerFaction extends BaseCommandPlugin {
@@ -32,7 +32,7 @@ public class NGCSetPlayerFaction extends BaseCommandPlugin {
 		return true;
 	}
 	
-	public void setFaction(String factionId, InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
+	public static void setFaction(String factionId, InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
 		if ("random".equals(factionId))
 		{
 			

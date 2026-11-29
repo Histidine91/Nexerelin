@@ -8,8 +8,9 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.CharacterCreationData;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.rulecmd.FireBest;
+import com.fs.starfarer.api.impl.campaign.rulecmd.newgame.NGCSetPlayerFaction;
 import exerelin.campaign.ExerelinSetupData;
-import exerelin.campaign.PlayerFactionStore;
+
 import java.util.Map;
 
 public class TemplarApostate extends CustomStart {
@@ -17,7 +18,7 @@ public class TemplarApostate extends CustomStart {
 	@Override
 	public void execute(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
 		ExerelinSetupData.getInstance().freeStart = true;
-		PlayerFactionStore.setPlayerFactionIdNGC("templars");
+		NGCSetPlayerFaction.setFaction("templars", dialog, memoryMap);
 		
 		CharacterCreationData data = (CharacterCreationData) memoryMap.get(MemKeys.LOCAL).get("$characterData");
 		

@@ -18,6 +18,7 @@ import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity;
 import com.fs.starfarer.api.impl.campaign.rulecmd.FireBest;
 import com.fs.starfarer.api.impl.campaign.rulecmd.NGCAddStandardStartingScript;
+import com.fs.starfarer.api.impl.campaign.rulecmd.newgame.NGCSetPlayerFaction;
 import exerelin.campaign.ExerelinSetupData;
 import exerelin.campaign.PlayerFactionStore;
 import exerelin.utilities.StringHelper;
@@ -68,7 +69,7 @@ public class SpacerStart extends CustomStart {
 		// enforce normal difficulty
 		data.setDifficulty("normal");
 		ExerelinSetupData.getInstance().easyMode = false;
-		PlayerFactionStore.setPlayerFactionIdNGC(Factions.PLAYER);
+		NGCSetPlayerFaction.setFaction(Factions.PLAYER, dialog, memoryMap);
 		ExerelinSetupData.getInstance().freeStart = true;
 		
 		data.addScript(new Script() {
