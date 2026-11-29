@@ -11,6 +11,7 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI.SkillLevelAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI.ShipTypeHints;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
@@ -163,6 +164,16 @@ public class NexUtilsFleet
                 return 1;
         }
     }
+
+	public static float getShipBaseValueNGC(FleetMemberAPI member, boolean survival) {
+		return getShipBaseValueNGC(member.getHullSpec(), survival);
+	}
+
+	public static float getShipBaseValueNGC(ShipHullSpecAPI spec, boolean survival) {
+		float value = spec.getBaseValue();
+		if (survival) value *= Global.getSettings().optFloatFromArray("ext_shipBuyPriceMult", spec.getHullSize().ordinal() - 2, 1f);
+		return value;
+	}
 
 	public static int calculatePowerLevel(CampaignFleetAPI fleet) {
 		return calculatePowerLevel(fleet, false);

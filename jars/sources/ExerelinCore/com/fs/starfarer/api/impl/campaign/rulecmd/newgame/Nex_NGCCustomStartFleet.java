@@ -25,10 +25,7 @@ import exerelin.campaign.ui.CPButtonPressRelayPlugin;
 import exerelin.campaign.ui.CustomPanelPluginWithInput;
 import exerelin.campaign.ui.InteractionDialogCustomPanelPlugin;
 import exerelin.campaign.ui.ProgressBar;
-import exerelin.utilities.NexFactionConfig;
-import exerelin.utilities.NexUtils;
-import exerelin.utilities.NexUtilsGUI;
-import exerelin.utilities.StringHelper;
+import exerelin.utilities.*;
 import lombok.extern.log4j.Log4j;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -66,12 +63,16 @@ public class Nex_NGCCustomStartFleet extends BaseCommandPlugin {
 	
 	@Override
 	public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Misc.Token> params, Map<String, MemoryAPI> memoryMap) {
-		createDialog(dialog, memoryMap, PlayerFactionStore.getPlayerFactionIdNGC());
+		createDialog(dialog, memoryMap, PlayerFactionStore.getPlayerFactionIdNGC(), memoryMap.get(MemKeys.LOCAL).getBoolean("$extendedMode"));
 		return true;
 	}
 
     public static void createDialog(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap, String factionId) {
-        dialog.showCustomDialog(PANEL_WIDTH, PANEL_HEIGHT, new CustomStartFleetDelegate(dialog, factionId, memoryMap));
+        createDialog(dialog, memoryMap, factionId, false);
+    }
+
+    public static void createDialog(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap, String factionId, boolean isSurvival) {
+        dialog.showCustomDialog(PANEL_WIDTH, PANEL_HEIGHT, new CustomStartFleetDelegate(dialog, factionId, memoryMap, isSurvival));
     }
 
     public static String getString(String id) {
@@ -90,12 +91,14 @@ public class Nex_NGCCustomStartFleet extends BaseCommandPlugin {
         protected CustomPanelAPI header;
         protected int numShips;
         protected float cost;
+        protected boolean isSurvival;
 
-        public CustomStartFleetDelegate(InteractionDialogAPI dialog, String factionId, Map<String, MemoryAPI> memoryMap) {
+        public CustomStartFleetDelegate(InteractionDialogAPI dialog, String factionId, Map<String, MemoryAPI> memoryMap, boolean isSurvival) {
             this.dialog = dialog;
             faction = Global.getSector().getFaction(factionId);
             this.memoryMap = memoryMap;
             mem = memoryMap.get(MemKeys.LOCAL);
+            this.isSurvival = isSurvival;
             if (mem.contains(MEMORY_KEY_SHIP_MAP)) {
                 //log.info("Existing ship map found");
                 ships = (Map<String, Integer>)mem.get(MEMORY_KEY_SHIP_MAP);
@@ -116,7 +119,7 @@ public class Nex_NGCCustomStartFleet extends BaseCommandPlugin {
                 int count = ships.get(ship);
                 if (count <= 0) continue;
                 numShips += count;
-                cost += Global.getSettings().getHullSpec(ship).getBaseValue() * count;
+                cost += NexUtilsFleet.getShipBaseValueNGC(Global.getSettings().getHullSpec(ship), isSurvival) * count;
             }
             this.cost = cost;
             this.numShips = numShips;
@@ -301,7 +304,7 @@ public class Nex_NGCCustomStartFleet extends BaseCommandPlugin {
             fleetMemberList.add(member);
             tooltip.addShipList(1, 1, SHIP_PANEL_WIDTH, faction.getBaseUIColor(), fleetMemberList, 0);
 
-            tooltip.addPara(Misc.getDGSCredits(member.getBaseValue()), Misc.getHighlightColor(), 0).setAlignment(Alignment.MID);
+            tooltip.addPara(Misc.getDGSCredits(NexUtilsFleet.getShipBaseValueNGC(member, isSurvival)), Misc.getHighlightColor(), 0).setAlignment(Alignment.MID);
 
             CustomPanelAPI countPanel = outer.createCustomPanel(SHIP_PANEL_WIDTH, 16, new CPButtonPressRelayPlugin(plugin));
             TooltipMakerAPI countHolder = countPanel.createUIElement(SHIP_PANEL_WIDTH - 16 - 16, 12, false);

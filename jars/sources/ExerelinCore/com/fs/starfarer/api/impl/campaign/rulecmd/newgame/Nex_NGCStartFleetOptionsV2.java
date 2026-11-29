@@ -270,7 +270,7 @@ public class Nex_NGCStartFleetOptionsV2 extends BaseCommandPlugin {
 		ButtonEntry entry = new ButtonEntry(custom, "custom") {
 			@Override
 			public void onToggle() {
-				Nex_NGCCustomStartFleet.createDialog(dialog, memoryMap, PlayerFactionStore.getPlayerFactionIdNGC());
+				Nex_NGCCustomStartFleet.createDialog(dialog, memoryMap, PlayerFactionStore.getPlayerFactionIdNGC(), memoryMap.get(MemKeys.LOCAL).getBoolean("$extendedMode"));
 			}
 		};
 		Nex_VisualCustomPanel.getPlugin().addButton(entry);
