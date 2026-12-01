@@ -55,6 +55,7 @@ import exerelin.campaign.econ.EconomyInfoHelper;
 import exerelin.campaign.econ.FleetPoolManager;
 import exerelin.campaign.econ.GroundPoolManager;
 import exerelin.campaign.econ.Nex_BoostIndustryInstallableItemEffect;
+import exerelin.campaign.events.DummyFactionHostilityManager;
 import exerelin.campaign.fleets.*;
 import exerelin.campaign.fleets.utils.FleetPoolHelperListener;
 import exerelin.campaign.graphics.MiningCooldownDrawerV2;
@@ -168,7 +169,7 @@ public class ExerelinModPlugin extends BaseModPlugin
             FactionHostilityIntel host = (FactionHostilityIntel)iip;
             host.endHostilties();
         }
-        ScriptReplacer.replaceScript(sector, FactionHostilityManager.class, null);
+        ScriptReplacer.replaceScript(sector, FactionHostilityManager.class, new DummyFactionHostilityManager());
         //ScriptReplacer.replaceScript(sector, PirateBaseManager.class, new Nex_PirateBaseManager());
         //ScriptReplacer.replaceScript(sector, LuddicPathBaseManager.class, new Nex_LuddicPathBaseManager());
         Nex_PirateBaseManager.replaceManager();
