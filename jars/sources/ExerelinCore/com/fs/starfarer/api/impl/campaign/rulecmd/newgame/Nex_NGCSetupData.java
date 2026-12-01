@@ -15,16 +15,17 @@ public class Nex_NGCSetupData extends BaseCommandPlugin {
     @Override
     public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Misc.Token> params, Map<String, MemoryAPI> memoryMap) {
         String arg = params.get(0).getString(memoryMap);
+        boolean survival = memoryMap.get(MemKeys.LOCAL).getBoolean("$extendedMode");
         switch (arg) {
             case "save":
-                ExerelinSetupData.writeToFile();
+                ExerelinSetupData.writeToFile(survival);
                 return true;
             case "load":
-                ExerelinSetupData.readFromFile();
+                ExerelinSetupData.readFromFile(survival);
                 return true;
             case "reset":
-                ExerelinSetupData.resetInstance();
-                ExerelinSetupData.writeToFile();
+                ExerelinSetupData.resetInstance(survival);
+                ExerelinSetupData.writeToFile(survival);
                 QuestChainSkipEntry.resetEnabledEntries();
                 NGCGetExerelinDefaults.loadMemoryKeysAndMisc(memoryMap.get(MemKeys.LOCAL));
                 return true;

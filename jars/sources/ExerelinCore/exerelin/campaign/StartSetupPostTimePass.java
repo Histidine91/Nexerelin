@@ -153,7 +153,7 @@ public class StartSetupPostTimePass {
 		
 		// Galatian stipend
 		if (ExerelinSetupData.getInstance().enableStipend && !TutorialMissionIntel.isTutorialInProgress()
-				&& !SectorManager.getManager().isHardMode() && !Misc.isSpacerStart() && !Misc.isExtended())
+				&& !SectorManager.getManager().isHardMode() && !Misc.isSpacerStart())   // don't block on survival mode, we'll ;et the
 		{
 			new Nex_GalatianAcademyStipend();
 		}

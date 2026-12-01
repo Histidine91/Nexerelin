@@ -18,6 +18,7 @@ import java.util.Map;
 public class NGCGetExerelinDefaults extends BaseCommandPlugin {
 
 	public static boolean loaded = false;
+	public static boolean lastWasSurvival = false;
 
 	@Override
 	public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Token> params, Map<String, MemoryAPI> memoryMap) {
@@ -29,9 +30,16 @@ public class NGCGetExerelinDefaults extends BaseCommandPlugin {
 			return true;
 		}
 
+		boolean survival = memoryMap.get(MemKeys.LOCAL).getBoolean("$extendedMode");
+		if (survival != lastWasSurvival) {
+			loaded = false;
+		}
+		lastWasSurvival = survival;
+
 		//ExerelinSetupData.resetInstance();
 		if (!loaded) {
-			ExerelinSetupData.readFromFile();
+			ExerelinSetupData.resetInstance(survival);
+			ExerelinSetupData.readFromFile(survival);
 			loaded = true;
 		}
 		MemoryAPI map = memoryMap.get(MemKeys.LOCAL);

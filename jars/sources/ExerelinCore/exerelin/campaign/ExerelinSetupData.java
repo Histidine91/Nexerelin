@@ -21,6 +21,7 @@ public class ExerelinSetupData
 	public static final int NUM_DMOD_LEVELS = 4;
 	public static final String MEM_KEY_START_FLEET_TYPE = "$nex_startFleetType";
 	public static final String SAVE_FILE_PATH = "nex_setupData";
+	public static final String SAVE_FILE_PATH_SURVIVAL = "nex_setupData_survival";
 
 	public static Logger log = Global.getLogger(ExerelinSetupData.class);
 	protected static ExerelinSetupData instance = null;
@@ -81,16 +82,28 @@ public class ExerelinSetupData
 	 * Can be null with special starts.
 	 */
 	transient public StartFleetType startFleetType = null;
+
+	transient public boolean survival;
 	
 	public String startScenario = null;
 
-	public ExerelinSetupData()
+	public ExerelinSetupData() {
+		this(false);
+	}
+
+	public ExerelinSetupData(boolean survival)
 	{
 		List<String> factionIds = NexConfig.getFactions(true, false, true);
 		factionIds.add(Factions.INDEPENDENT);
 		factionIds.remove(Factions.PLAYER);
 		for (String factionId : factionIds) {
 			factions.put(factionId, NexConfig.getFactionConfig(factionId).enabledByDefault);
+		}
+
+		if (survival) {
+			enableStipend = false;
+			dModLevel = 1;
+			this.survival = true;
 		}
 	}
 
@@ -104,32 +117,40 @@ public class ExerelinSetupData
 	}
 
 	public static ExerelinSetupData getInstance() {
+		return getInstance(false);
+	}
+
+	public static ExerelinSetupData getInstance(boolean survivalIfNotAlreadyLoaded) {
 		if (instance == null) {
-			instance = new ExerelinSetupData();
+			instance = new ExerelinSetupData(survivalIfNotAlreadyLoaded);
 		}
 		return instance;
 	}
 
 	public static void resetInstance() {
-		instance = new ExerelinSetupData();
+		resetInstance(false);
+	}
+
+	public static void resetInstance(boolean survival) {
+		instance = new ExerelinSetupData(survival);
 	}
 	
 	public static String getDModCountText(int level) {
 		return StringHelper.getString("exerelin_ngc", "dModLevel" + level);
 	}
 
-	public static void writeToFile() {
+	public static void writeToFile(boolean survival) {
 		try {
-			Global.getSettings().writeJSONToCommon(SAVE_FILE_PATH, getInstance().toJson(), true);
+			Global.getSettings().writeJSONToCommon(survival ? SAVE_FILE_PATH_SURVIVAL : SAVE_FILE_PATH, getInstance().toJson(survival), true);
 		} catch (JSONException | IOException ex) {
 			log.error("Failed to save setup data", ex);
 		}
 	}
 
-	public static void readFromFile() {
+	public static void readFromFile(boolean survival) {
 		ExerelinSetupData data = getInstance();
 		try {
-			JSONObject json = Global.getSettings().readJSONFromCommon(SAVE_FILE_PATH, true);
+			JSONObject json = Global.getSettings().readJSONFromCommon(survival ? SAVE_FILE_PATH_SURVIVAL : SAVE_FILE_PATH, true);
 			Iterator iter = json.keys();
 			while (iter.hasNext()) {
 				String key = (String)iter.next();
@@ -153,8 +174,8 @@ public class ExerelinSetupData
 	}
 
 
-	protected JSONObject toJson() throws JSONException {
-		ExerelinSetupData defaults = new ExerelinSetupData();
+	protected JSONObject toJson(boolean survival) throws JSONException {
+		ExerelinSetupData defaults = new ExerelinSetupData(survival);
 		JSONObject json = new JSONObject();
 		for (ReflectionUtils.ReflectedField field : ReflectionUtils.getFieldsMatching(this.getClass())) {
 			String name = field.getName();
