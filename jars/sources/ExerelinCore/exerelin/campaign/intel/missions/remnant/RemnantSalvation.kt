@@ -912,7 +912,8 @@ open class RemnantSalvation : HubMissionWithBarEvent(), FleetEventListener {
     }
 
     protected fun metArroyoBefore(): Boolean {
-        if (Global.getSector().memoryWithoutUpdate.getBoolean("\$gaka_completed")) return true;
+        if (Global.getSector().memoryWithoutUpdate.getBoolean("\$gaka_completed")) return true
+        if (Global.getSector().memoryWithoutUpdate.getBoolean("\$metArroyo")) return true
         val arroyo = Global.getSector().importantPeople.getPerson(People.ARROYO) ?: return false
 
         if (Global.getSector().intelManager.getIntel(ContactIntel::class.java).firstOrNull() {i -> (i as ContactIntel).person == arroyo } != null) {
