@@ -7,7 +7,7 @@
     "corvusCompatible":true,
     "noHomeworld":true,
     "showIntelEvenIfDead":true,
-    #"noSyncRelations":true,	# will affect TT start too, I'll deal with this later
+    "noSyncRelations":true,
     
     "spawnPatrols":true,
     

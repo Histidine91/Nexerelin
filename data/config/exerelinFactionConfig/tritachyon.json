@@ -1,6 +1,7 @@
 {
     "playableFaction":true,
     "corvusCompatible":true,
+	"newGameScriptClass":"exerelin.campaign.newgame.TriTachyonNewGameScript",	# only when starting as that faction
     
     "rebelFleetSuffix":"Splinter Group",
     

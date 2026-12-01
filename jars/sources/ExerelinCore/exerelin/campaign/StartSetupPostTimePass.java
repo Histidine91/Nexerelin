@@ -1,6 +1,7 @@
 package exerelin.campaign;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.Script;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.MonthlyReport;
@@ -240,7 +241,11 @@ public class StartSetupPostTimePass {
 			new Nex_SpacerObligation();
 		}
 
-		// timestamp stuff: moved to modplugin
+		// faction script
+		if (conf.newGameScriptClass != null) {
+			Script script = (Script)NexUtils.instantiateClassByName(conf.newGameScriptClass);
+			script.run();
+		}
 
 		// make sure all our ships have REFIT variants
 		NexUtilsFleet.setAllVariantsCloned(Global.getSector().getPlayerFleet());

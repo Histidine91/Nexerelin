@@ -171,6 +171,7 @@ public class NexFactionConfig
     public List<SpecialItemSet> startSpecialItems = new ArrayList<>();
 
     public String survivalStartPanelHandlerClass;
+    public String newGameScriptClass;
 
     // strategy AI
     public Map<String, Float> strategyPriorityMults = new HashMap<>();
@@ -366,7 +367,9 @@ public class NexFactionConfig
             noRandomizeRelations = settings.optBoolean("noRandomizeRelations", noRandomizeRelations);
             noSyncRelations = settings.optBoolean("noSyncRelations", noSyncRelations);
             useConfigRelationshipsInNonRandomSector = settings.optBoolean("useConfigRelationshipsInNonRandomSector", useConfigRelationshipsInNonRandomSector);
+
             survivalStartPanelHandlerClass = settings.optString("survivalStartPanelHandlerClass", survivalStartPanelHandlerClass);
+            newGameScriptClass = settings.optString("newGameScriptClass", newGameScriptClass);
             
             // morality
             if (settings.has("morality"))
