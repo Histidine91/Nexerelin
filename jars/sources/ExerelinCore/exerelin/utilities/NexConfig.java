@@ -168,6 +168,8 @@ public class NexConfig
     
     public static float baseTariffMult = 0.6f;
     public static float freeMarketTariffMult = 0.5f;
+    public static float baseTariffMultSurvival = 1;
+    public static float freeMarketTariffMultSurvival = 0.8f;
     public static boolean doubleSubmarketWeapons = false;
     public static int warmongerPenalty = 0;
     public static float factionRespawnInterval = 120;
@@ -310,6 +312,8 @@ public class NexConfig
             
             baseTariffMult = (float)settings.optDouble("baseTariffMult", baseTariffMult);
             freeMarketTariffMult = (float)settings.optDouble("freeMarketTariffMult", freeMarketTariffMult);
+            baseTariffMultSurvival = (float)settings.optDouble("baseTariffMultSurvival", baseTariffMultSurvival);
+            freeMarketTariffMultSurvival = (float)settings.optDouble("freeMarketTariffMultSurvival", freeMarketTariffMultSurvival);
             doubleSubmarketWeapons = settings.optBoolean("doubleSubmarketWeapons", doubleSubmarketWeapons);
             warmongerPenalty = settings.optInt("warmongerPenalty", warmongerPenalty);
             factionRespawnInterval = (float)settings.optDouble("factionRespawnInterval", factionRespawnInterval);

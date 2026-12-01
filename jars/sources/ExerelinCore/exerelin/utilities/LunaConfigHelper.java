@@ -127,13 +127,17 @@ public class LunaConfigHelper implements LunaSettingsListener {
         addSetting("specialForcesMaintMult", "float", tabFleets, NexConfig.specialForcesMaintMult, 0, 2);
         addSetting("enablePunitiveExpeditions", "boolean", tabFleets, NexConfig.enablePunitiveExpeditions);
 
+        addHeader("tariffs", null);
+        addSetting("baseTariffMult", "float", NexConfig.baseTariffMult, 0f, 3.4f);
+        addSetting("freeMarketTariffMult", "float", NexConfig.freeMarketTariffMult, 0f, 2f);
+        addSetting("baseTariffMultSurvival", "float", NexConfig.baseTariffMultSurvival, 0f, 3.4f);
+        addSetting("freeMarketTariffMultSurvival", "float", NexConfig.freeMarketTariffMultSurvival, 0f, 2f);
+
         addHeader("misc", null);
         addSetting("enableStrategicAI", "boolean", NexConfig.enableStrategicAI);
         addSetting("showStrategicAI", "boolean", NexConfig.showStrategicAI);
         addSetting("enableVictory", "boolean", NexConfig.enableVictory);
         addSetting("keepSModsForRecoveredShips", "boolean", Global.getSettings().getBoolean("nex_keepSModsForRecoveredShips"));
-        addSetting("baseTariffMult", "float", NexConfig.baseTariffMult, 0f, 3.4f);
-        addSetting("freeMarketTariffMult", "float", NexConfig.freeMarketTariffMult, 0f, 2f);
         addSetting("buyShipBasePriceMult", "float", NexConfig.buyShipBasePriceMult, 0.5f, 5f);
         addSetting("buyShipRefundFullSP", "boolean", NexConfig.buyShipRefundFullSP);
         addSetting("allowNPCColonyGrowth", "boolean", NexConfig.allowNPCColonyGrowth);

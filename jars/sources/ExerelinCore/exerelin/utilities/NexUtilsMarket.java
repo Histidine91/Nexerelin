@@ -78,11 +78,11 @@ public class NexUtilsMarket {
 
 		if (Misc.isExtended()) {
 			MutableStat stat = market.getStats().getDynamic().getStat(BaseSubmarketPlugin.MARKET_TARIFF_MULT);
-			stat.modifyMult("nexerelinMult", NexConfig.baseTariffMult);
+			stat.modifyMult("nexerelinMult", NexConfig.baseTariffMultSurvival);
 			stat.modifyMult("nexerelinFactionMult", conf.tariffMult);
 			if (factionId.equals(Factions.PLAYER) || market.hasCondition(Conditions.FREE_PORT))
 			{
-				stat.modifyMult("nexerelin_freeMarket", NexConfig.freeMarketTariffMult);
+				stat.modifyMult("nexerelin_freeMarket", NexConfig.freeMarketTariffMultSurvival);
 			}
 			else
 			{
