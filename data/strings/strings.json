@@ -2191,6 +2191,14 @@
 		"customFleetCostDesc4":"very high",
 		"customFleetCostDesc5":"extreme",
 		"customFleetCostDesc6":"you cheated not only the game but yourself",
+
+		"survivalFleetButton": "Survival...",
+		"survivalFleet1Name":"Freelancer",
+		"survivalFleet1Desc":"You've cobbled together a fleet with a few ==rag-tag frigates== and possibly a ==capable subordinate==.",
+		"survivalFleet2Name":"Mercenary",
+		"survivalFleet2Desc":"You've acquired a single, relatively powerful ==high-tech ship==, with little logistical support.",
+		"survivalFleet3Name":"Mechanic",
+		"survivalFleet3Desc":"In your desperation, you've bought advanced ==Hyperion==-class frigate from a client. It's going to take a lot of work to put back together.",
 		
 		"factionDesc_player":"Strike out on your own, unbound by commitments to any of the factions."
 	},

@@ -75,7 +75,7 @@ public class Nex_NGCCustomStartFleet extends BaseCommandPlugin {
         dialog.showCustomDialog(PANEL_WIDTH, PANEL_HEIGHT, new CustomStartFleetDelegate(dialog, factionId, memoryMap, isSurvival));
     }
 
-    public static String getString(String id) {
+    protected static String getString(String id) {
         return StringHelper.getString("exerelin_ngc", id);
     }
 

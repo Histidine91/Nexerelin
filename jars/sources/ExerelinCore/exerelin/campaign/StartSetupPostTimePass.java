@@ -12,11 +12,13 @@ import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.GateEntityPlugin;
 import com.fs.starfarer.api.impl.campaign.events.OfficerManagerEvent;
+import com.fs.starfarer.api.impl.campaign.fleets.DefaultFleetInflaterParams;
 import com.fs.starfarer.api.impl.campaign.ids.*;
 import com.fs.starfarer.api.impl.campaign.intel.contacts.ContactIntel;
 import com.fs.starfarer.api.impl.campaign.intel.misc.FleetLogIntel;
 import com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator;
 import com.fs.starfarer.api.impl.campaign.rulecmd.Nex_IsBaseOfficial;
+import com.fs.starfarer.api.impl.campaign.rulecmd.newgame.survival.SurvivalStartFleetPanelHandlerImpl;
 import com.fs.starfarer.api.impl.campaign.shared.SharedData;
 import com.fs.starfarer.api.impl.campaign.submarkets.StoragePlugin;
 import com.fs.starfarer.api.impl.campaign.tutorial.TutorialMissionIntel;
@@ -24,6 +26,7 @@ import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.DelayedActionScript;
 import com.fs.starfarer.api.util.Misc;
+import com.fs.starfarer.api.util.Pair;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
 import exerelin.campaign.customstart.Nex_SpacerObligation;
 import exerelin.campaign.intel.Nex_GalatianAcademyStipend;
@@ -37,9 +40,7 @@ import lombok.extern.log4j.Log4j;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.util.vector.Vector2f;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 @Log4j
 public class StartSetupPostTimePass {
@@ -67,7 +68,7 @@ public class StartSetupPostTimePass {
 		CampaignFleetAPI playerFleet = sector.getPlayerFleet();
 		
 		Global.getSector().getCharacterData().getMemoryWithoutUpdate().set(
-				ExerelinSetupData.MEM_KEY_START_FLEET_TYPE, setupData.startFleetType);
+				ExerelinSetupData.SetupDataConstants.MEM_KEY_START_FLEET_TYPE, setupData.startFleetType);
 		
 		// assign officers
 		int numOfficers = setupData.numStartingOfficers;
@@ -99,6 +100,9 @@ public class StartSetupPostTimePass {
 		{
 			member.setShipName(myFaction.pickRandomShipName(random));
 		}
+
+		// D-mods
+		addStartingDMods(playerFleet);
 
 		boolean isPlayer = selectedFactionId.equals(Factions.PLAYER);
 		boolean freeStart = SectorManager.getManager().isFreeStart();
@@ -236,7 +240,10 @@ public class StartSetupPostTimePass {
 			new Nex_SpacerObligation();
 		}
 
-		// timestamp stuff: moved to modplugin	
+		// timestamp stuff: moved to modplugin
+
+		// make sure all our ships have REFIT variants
+		NexUtilsFleet.setAllVariantsCloned(Global.getSector().getPlayerFleet());
 	}
 
 	@Nullable
@@ -585,7 +592,46 @@ public class StartSetupPostTimePass {
 		if (trade) {
 			contact.addTag(Tags.CONTACT_TRADE);
 		}
-		
+	}
+
+	public static void addStartingDMods(CampaignFleetAPI fleet) {
+		if (fleet.getMemoryWithoutUpdate().contains("$nex_addedStartingDMods"))
+			return;
+		SurvivalStartFleetPanelHandlerImpl.SurvivalNGInflateData data = (SurvivalStartFleetPanelHandlerImpl.SurvivalNGInflateData)ExerelinSetupData.getInstance().data.get(ExerelinSetupData.SetupDataConstants.DATA_KEY_SURVIVAL_INFLATE);
+		if (data != null) {
+			if (!data.dModsByVariant.isEmpty()) {
+				Set<FleetMemberAPI> alreadyProcessed = new HashSet<>();
+				for (Pair<String, List<String>> thisDmods : data.dModsByVariant) {
+					for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
+						if (alreadyProcessed.contains(member)) continue;
+						NexUtilsFleet.setClonedVariant(member, true);
+						for (String dmodId : thisDmods.two) member.getVariant().addPermaMod(dmodId);
+						alreadyProcessed.add(member);
+					}
+				}
+			}
+			else {
+				DefaultFleetInflaterParams p = new DefaultFleetInflaterParams();
+				p.quality = 0.2f + data.qualityMod;
+				p.mode = FactionAPI.ShipPickMode.PRIORITY_THEN_ALL;
+				p.persistent = false;
+				p.seed = NexUtils.getStartingSeed();
+				p.factionId = data.factionId;
+				p.maxTier = data.maxTier;
+				p.blockHullmodsWithItemReqs = true;
+				p.timestamp = null;
+
+				FleetInflater inflater = Misc.getInflater(fleet, p);
+
+				fleet.setFaction(Factions.INDEPENDENT);
+				inflater.inflate(fleet);
+				fleet.setInflater(null);
+			}
+		} else {
+			NexUtilsFleet.addDMods(fleet, ExerelinSetupData.getInstance().dModLevel);
+		}
+		fleet.getFleetData().syncIfNeeded();
+		fleet.getMemoryWithoutUpdate().set("$nex_addedStartingDMods", true, 5);
 	}
 
 	/**

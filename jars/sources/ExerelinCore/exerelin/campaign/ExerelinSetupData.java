@@ -13,23 +13,29 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.util.*;
 
+import static exerelin.campaign.ExerelinSetupData.SetupDataConstants.*;
+
 /* This class functions as a data structure for Exerelin setup
  */
 
 public class ExerelinSetupData
 {
-	public static final int NUM_DMOD_LEVELS = 4;
-	public static final String MEM_KEY_START_FLEET_TYPE = "$nex_startFleetType";
-	public static final String SAVE_FILE_PATH = "nex_setupData";
-	public static final String SAVE_FILE_PATH_SURVIVAL = "nex_setupData_survival";
+	public static class SetupDataConstants {
+		public static final Set<String> NO_SAVE_FIELDS = new HashSet<>(Arrays.asList(
+				"instance", "freeStart", "randomStartRelationships", "randomStartRelationshipsPirate",
+				"randomStartShips", "skipStory", "startFleetType", "backgroundId", "survival", "data", "selectedFactionForBackground"
+		));
 
-	public static Logger log = Global.getLogger(ExerelinSetupData.class);
+		public static final int NUM_DMOD_LEVELS = 4;
+		public static final String MEM_KEY_START_FLEET_TYPE = "$nex_startFleetType";
+		public static final String SAVE_FILE_PATH = "nex_setupData";
+		public static final String SAVE_FILE_PATH_SURVIVAL = "nex_setupData_survival";
+		public static final String DATA_KEY_SURVIVAL_INFLATE = "survival_dmods";
+
+		public static Logger log = Global.getLogger(ExerelinSetupData.class);
+	}
+
 	protected static ExerelinSetupData instance = null;
-
-	public static final Set<String> NO_SAVE_FIELDS = new HashSet<>(Arrays.asList(
-		"NO_SAVE_FIELDS", "NUM_DMOD_LEVELS", "MEM_KEY_START_FLEET_TYPE", "SAVE_FILE_PATH", "log", "instance", "freeStart", "randomStartRelationships", "randomStartRelationshipsPirate",
-			"randomStartShips", "skipStory", "startFleetType", "backgroundId", "selectedFactionForBackground"
-	));
 
 	// Sector Generation Defaults
 	public int numSystems = 16;
@@ -84,6 +90,8 @@ public class ExerelinSetupData
 	transient public StartFleetType startFleetType = null;
 
 	transient public boolean survival;
+
+	transient public Map<String, Object> data = new HashMap<>();
 	
 	public String startScenario = null;
 

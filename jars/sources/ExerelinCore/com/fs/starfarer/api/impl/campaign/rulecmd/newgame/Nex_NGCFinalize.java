@@ -23,7 +23,6 @@ public class Nex_NGCFinalize extends BaseCommandPlugin {
 		if (data.startScenario != null) {
 			ScenarioManager.prepScenario(data.startScenario);
 		}
-
 		CharacterCreationData ccd = (CharacterCreationData) memoryMap.get(MemKeys.LOCAL).get("$characterData");
 
 		if ("tutorialStart".equals(memoryMap.get(MemKeys.LOCAL).getString("$nex_customStart"))) 
@@ -38,13 +37,15 @@ public class Nex_NGCFinalize extends BaseCommandPlugin {
 			if (extendedMode) {
 				Global.getSector().getMemoryWithoutUpdate().set("$extendedMode", true);
 			}
+			//NexUtilsFleet.setAllVariantsCloned(Global.getSector().getPlayerFleet());  // fleet members aren't populated yet
 		});
 
-		addStartingDModScript(memoryMap.get(MemKeys.LOCAL));
+		//addStartingDModScript(memoryMap.get(MemKeys.LOCAL));
 		
 		return true;
 	}
 
+	@Deprecated
 	public static void addStartingDModScript(MemoryAPI localMem) {
 		CharacterCreationData data = (CharacterCreationData)localMem.get("$characterData");
 		data.addScript(new Script() {

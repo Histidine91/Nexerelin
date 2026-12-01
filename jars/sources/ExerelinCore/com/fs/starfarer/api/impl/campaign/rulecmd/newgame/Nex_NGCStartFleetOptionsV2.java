@@ -274,6 +274,14 @@ public class Nex_NGCStartFleetOptionsV2 extends BaseCommandPlugin {
 			}
 		};
 		Nex_VisualCustomPanel.getPlugin().addButton(entry);
+		ButtonAPI survival = panelTooltip.addButton(Nex_NGCCustomStartFleet.getString("survivalFleetButton"), "survival", 96, 24, 3);
+		entry = new ButtonEntry(survival, "survival") {
+			@Override
+			public void onToggle() {
+				Nex_NGCSurvivalStartFleet.createDialog(dialog, memoryMap, PlayerFactionStore.getPlayerFactionIdNGC(), memoryMap.get(MemKeys.LOCAL).getBoolean("$extendedMode"));
+			}
+		};
+		Nex_VisualCustomPanel.getPlugin().addButton(entry);
 		
 		Nex_VisualCustomPanel.addTooltipToPanel();
 		

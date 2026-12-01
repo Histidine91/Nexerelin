@@ -339,7 +339,7 @@ public class NexUtilsFleet
 		
 		for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
 			// needed to make the effect stick between saves
-			ShipVariantAPI v = NexUtilsFleet.setClonedVariant(member, true);    // in case it hasn't run yet
+			ShipVariantAPI v = NexUtilsFleet.setClonedVariant(member, true);    // do not assume we've done this already, it's probably the last step
 			
 			int num = level;
 			if (random.nextFloat() <= DMOD_INCREASE_CHANCE)

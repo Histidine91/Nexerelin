@@ -377,14 +377,14 @@ public class Nex_NGCPopulateCustomPanelOptions extends BaseCommandPlugin {
 		TooltipMakerAPI lastHolder = null;
 		final ExerelinSetupData data = ExerelinSetupData.getInstance();
 		
-		for (int i=0; i<ExerelinSetupData.NUM_DMOD_LEVELS; i++) {
+		for (int i=0; i<ExerelinSetupData.SetupDataConstants.NUM_DMOD_LEVELS; i++) {
 			String name = Misc.ucFirst(ExerelinSetupData.getDModCountText(i));
 			lastHolder = initRadioButton("nex_startingDMods_" + i, name, i == ExerelinSetupData.getInstance().dModLevel, 
 					buttonPanel, lastHolder, buttons);
 		}
 		final List<RadioButtonEntry> buttonEntries = new ArrayList<>();
 		
-		for (int i=0; i<ExerelinSetupData.NUM_DMOD_LEVELS; i++) {
+		for (int i=0; i<ExerelinSetupData.SetupDataConstants.NUM_DMOD_LEVELS; i++) {
 			final int index = i;
 			RadioButtonEntry radio = new RadioButtonEntry(buttons.get(i), "nex_startingDMods_" + i, buttonEntries)
 			{

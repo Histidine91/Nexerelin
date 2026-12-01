@@ -226,6 +226,9 @@ Nex_NGCStartResources createOptions
 SetShortcut nex_NGCStartBack ESCAPE",,"nex_NGCStartAgent:Agent (20,000 credits, level 1)
 nex_NGCStartSpecialAgent:Special Agent (75,000 credits, level 3)
 nex_NGCCustomResourcesStart:Custom...",
+nex_NGCFinalizeSurvival,ExerelinNGCStep4,$nex_lastSelectedFleetType == SURVIVAL,"AddText ""Starting experience and assets?""
+SetShortcut nex_NGCStartBack ESCAPE",,"nex_NGCStartSurvivor:Survivor (12,500 credits, level 1)
+nex_NGCStartBack:Back",
 nex_NGCBackFromBackgroundSkipStartingResources,ExerelinNGCStep4,"$option == nex_NGCBackgroundGoBack
 !Nex_NGCCustomStart isConfigStartingResources","$option = nex_NGCStartBack 0
 FireBest NewGameOptionSelected",,,
@@ -276,6 +279,9 @@ NGCAddCharacterPoints 1
 Nex_NGCAddLevel 3
 NGCSetNumStartingOfficers 0
 NGCSetNumStartingOfficers 0 true
+FireBest NewGameBackgroundSelection",,,
+nex_NGCStartSpecialSurvivor,NewGameOptionSelected,$option == nex_NGCStartSurvivor,"NGCAddCredits 12500
+NGCAddCharacterPoints 1
 FireBest NewGameBackgroundSelection",,,
 nex_NGCStartCustomResources,NewGameOptionSelected,$option == nex_NGCCustomResourcesStart,"Nex_NGCStartResources save
 NGCAddCharacterPoints 1

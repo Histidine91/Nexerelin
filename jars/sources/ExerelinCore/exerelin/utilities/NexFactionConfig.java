@@ -170,6 +170,8 @@ public class NexFactionConfig
     public Map<StartFleetType, StartFleetSet> startShips = new HashMap<>();
     public List<SpecialItemSet> startSpecialItems = new ArrayList<>();
 
+    public String survivalStartPanelHandlerClass;
+
     // strategy AI
     public Map<String, Float> strategyPriorityMults = new HashMap<>();
     
@@ -364,6 +366,7 @@ public class NexFactionConfig
             noRandomizeRelations = settings.optBoolean("noRandomizeRelations", noRandomizeRelations);
             noSyncRelations = settings.optBoolean("noSyncRelations", noSyncRelations);
             useConfigRelationshipsInNonRandomSector = settings.optBoolean("useConfigRelationshipsInNonRandomSector", useConfigRelationshipsInNonRandomSector);
+            survivalStartPanelHandlerClass = settings.optString("survivalStartPanelHandlerClass", survivalStartPanelHandlerClass);
             
             // morality
             if (settings.has("morality"))
@@ -1369,7 +1372,8 @@ public class NexFactionConfig
 	public enum StartFleetType {
 		SOLO, COMBAT_SMALL, COMBAT_LARGE, TRADE_SMALL, TRADE_LARGE,
 		EXPLORER_SMALL, EXPLORER_LARGE, CARRIER_SMALL, CARRIER_LARGE, 
-		SUPER, GRAND_FLEET, CUSTOM(false), RANDOM(false);
+		SUPER, GRAND_FLEET, SURVIVAL(false),
+		CUSTOM(false), RANDOM(false);
 
 		public final boolean canPickAsRandom;
 
