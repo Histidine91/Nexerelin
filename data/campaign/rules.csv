@@ -232,6 +232,10 @@ nex_NGCStartBack:Back",
 nex_NGCBackFromBackgroundSkipStartingResources,ExerelinNGCStep4,"$option == nex_NGCBackgroundGoBack
 !Nex_NGCCustomStart isConfigStartingResources","$option = nex_NGCStartBack 0
 FireBest NewGameOptionSelected",,,
+nex_NGCBackFromLegacyStart,ExerelinNGCStep4,"$option == nex_NGCBackgroundGoBack
+$nex_legacyStart score:5","NGCClearStartingGear
+NGCAddCredits 2000
+FireAll InitNewGameChoices",,,
 ,,,,,,
 nex_NGCStep4Reroll,NewGameOptionSelected,$option == nex_NGCStep4FleetReroll,"NGCClearStartingGear
 Nex_NGCStartResources reroll
@@ -307,6 +311,25 @@ Nex_NGCMisc showFleet",,,
 nex_NGCDoneOption,NewGameOptionSelected,$option == nex_NGCDone,"Nex_NGCFinalize
 Nex_NGCSetupData save
 NGCDone",,,
+nex_NGCDoneOptionLegacyStart,NewGameOptionSelected,"$option == nex_NGCDone
+$nex_legacyStart score:5","$ngcSkipTutorial = true
+NGCAddCharacterPoints 1
+NGCAddStandardStartingScript
+Nex_NGCFinalize
+Nex_NGCSetupData save
+NGCDone",,,
+,,,,,,
+nex_NGCLegacyStart,NewGameOptionSelected,$option == nex_NGCLegacyStart,"NGCAddCredits 2000
+$nex_legacyStart = true
+NGCSetFreeStart true
+FireAll InitNewGameChoices",,,
+nex_NGCLegacyStartAddBack,AddNewGameChoices,,,,999:nex_NGCLegacyStartBack:[Go back],
+nex_NGCLegacyStartBack,NewGameOptionSelected,$option == nex_NGCLegacyStartBack,"Nex_NGCStartResources reset
+unset $nex_legacyStart
+$option = nex_NGCFactionsBack 0
+FireBest NewGameOptionSelected",,,
+nex_NGCSelectDifficultyFake,NGCSelectDifficulty,!$doesFakeVariableExist score:100,FireBest NewGameBackgroundSelection,,,
+,,,,,,
 #END NGC options,,,,,,
 ,,,,,,
 # Market special options,,,,,,

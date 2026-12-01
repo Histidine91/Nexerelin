@@ -113,6 +113,8 @@ public class Nex_NGCListFactions extends PaginatedOptionsPlus {
 		addOption(Misc.ucFirst(StringHelper.getString("exerelin_ngc", "randomFaction")), "nex_NGCJoinRandomFaction");
 		addOption(Misc.ucFirst(StringHelper.getString("exerelin_ngc", "randomEverything")), "nex_NGCFullyRandomizedStart");
 		addOption(Misc.ucFirst(StringHelper.getString("exerelin_ngc", "customStart")), "nex_NGCCustomStart");
+		addOption(Misc.ucFirst(StringHelper.getString("exerelin_ngc", "legacyStart")), "nex_NGCLegacyStart");
+		addTooltip("nex_NGCLegacyStart", StringHelper.getString("exerelin_ngc", "legacyStartTooltip"));
 
 		if (Global.getSettings().isDevMode())
 		{

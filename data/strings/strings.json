@@ -2055,6 +2055,9 @@
 		"customStartTooltipFaction":"Starting faction",
 		"customStartTooltipDifficulty":"Difficulty",
 		
+		"legacyStart":"legacy starts",
+		"legacyStartTooltip":"Starting options from vanilla and some mods. Beta feature, not guaranteed to work. Survival starts in particular can see fleet cloning when using the back button.",
+		
 		"customStartOrScenario_tooltipDisabledInRandom":"Disabled in random sector mode",
 		"customStartOrScenario_tooltipDisabledInNonRandom":"Disabled in non-random sector mode",
 		"customStartOrScenario_tooltipFailedToLoad":"Class load failure, disabled",
