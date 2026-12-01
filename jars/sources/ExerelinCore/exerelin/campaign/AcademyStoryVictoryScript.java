@@ -42,7 +42,7 @@ public class AcademyStoryVictoryScript implements EveryFrameScript {
 				return;
 			}
 			
-			if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$gaATG_missionCompleted")) {
+			if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$gaATG_missionCompleted") && Global.getSector().getMemoryWithoutUpdate().getBoolean("$didAskoniaResolution")) {
 				victory();
 				isDone = true;
 			}

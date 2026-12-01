@@ -2922,8 +2922,8 @@
 		"apostate_intelText":"You have survived, and the Templars who hunted you as an apostate are not. This is your triumph.",
 		
 		"academy_name":"Story Victory",
-		"academy_text":"In the service of the Galatian Academy, you have traveled far, explored the reaches of the Persean Sector, and discovered wondrous secrets and sciences.\n\nOnly time will tell where all this leads. For now, this chapter of your story, and the Sector, has come to and end. But pages turn yet, with more to be told...",
-		"academy_intelText":"You have completed your Academy assignments, and with them this arc of the play on the Sector's stage. In time, there will be yet more to see.",
+		"academy_text":"In the service of the Galatian Academy, you have traveled far, explored the reaches of the Persean Sector, and discovered wondrous secrets and sciences. You have also helped see through the greatest political event in the past twenty years, with the resolution of the Sindrian civil war.\n\nOnly time will tell where all this leads. For now, this chapter of your story, and the Sector, has come to and end. But pages turn yet, with more to be told...",
+		"academy_intelText":"You have completed your Academy assignments and the Sindrian civil war, and with them this arc of the play on the Sector's stage. In time, there will be yet more to see.",
 	},
 	
 	"exerelin_victoryScreen":{
