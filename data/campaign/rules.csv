@@ -48,7 +48,11 @@ FireAll ExerelinNGCStep1",,,
 ExerelinNGCIntroDevStart,ExerelinNGCIntroPage,$global.isDevMode,,,"99:nex_NGCDevStart:>> (dev) quick start
 100:nex_NGCDevStartFast:>> (dev) quick start no time pass",
 ,,,,,,
-,,,,,,
+nex_NGCSurvivalModeIntro,ExerelinNGCStep1,$extendedMode,"Highlight ""Survival Mode"" ""Galatian Academy stipend"" ""care package"" ""limit""","Welcome to Survival Mode! This mode was introduced in Starsector to create a new gameplay experience based on scarcity and the early game loop.
+
+Several Nexerelin features are limited or disabled in this mode, including the Galatian Academy stipend and care package size.
+
+For the true survival experience, it is also recommended to limit your starting assets such as ships, credits and the own faction colony.",,
 ExerelinNewGameOptionsEnter,ExerelinNGCStep1,,"NGCGetExerelinDefaults
 FireAll ExerelinNGCOptions",Configure the Sector?,,"make sure this runs once per new game, so that Exerelin sector generation data is set up properly"
 ExerelinNewGameOptionsBackToMain,NewGameOptionSelected,$option==exerelinNGCOptionsBack,"Nex_VisualCustomPanel clear
