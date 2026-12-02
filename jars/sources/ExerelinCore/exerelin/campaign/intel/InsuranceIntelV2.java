@@ -11,6 +11,7 @@ import com.fs.starfarer.api.campaign.listeners.ColonyInteractionListener;
 import com.fs.starfarer.api.characters.OfficerDataAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.RepairTrackerAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.ui.*;
 import com.fs.starfarer.api.util.IntervalUtil;
@@ -36,8 +37,9 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 
 	public static final Set<String> FREE_INSURANCE_SUBMARKETS = new HashSet<>(Arrays.asList("exerelin_prismMarket"));
 	
-	public static final float COMPENSATION_PER_DMOD = 0.2f;
+	//public static final float COMPENSATION_PER_DMOD = 0.2f;
 	public static final float LIFE_INSURANCE_PER_LEVEL = 2000f;
+	public static final float DGP_PAYOUT_MULT = 0.75f;
 	public static final int POLICY_TERM = 365 * 2;
 	public static final int PREMIUM_REDUCTION_INTERVAL = 365;
 	public static final float PREMIUM_REDUCTION_MULT = 0.5f;
@@ -102,7 +104,7 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 	
 	protected int calcInsurableAmount(FleetMemberAPI member) {
 		//return calcShipPayout(Math.round(member.getBaseValue()), true, 0, 0);
-		return Math.round(member.getBaseValue() * NexConfig.playerInsuranceMult);
+		return Math.round(member.getBaseValue() * getInsuranceMult());
 	}
 	
 	protected float calcPremiumMult() {
@@ -274,14 +276,15 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 				int dmods = countDMods(member);
 				if (dmods <= dmodsOld) continue;
 				
-				boolean depristined = dmodsOld == 0 && dmods > 0;
+				//boolean depristined = dmodsOld == 0 && dmods > 0;
 				boolean dmodsIncreased = dmods > dmodsOld;
 				
 				String text = String.format(getString("entryDescRecovered"), dmodsOld, dmods);
 				List<String> highlights = new ArrayList<>();
 				highlights.add(dmodsOld + "");
 				highlights.add(dmods + "");
-				
+
+				/*
 				if (depristined) {
 					float depristineMult = Global.getSettings().getFloat("nex_insurance_newDHullMult");
 					amount += baseAmount * depristineMult;
@@ -290,14 +293,16 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 					text += "\n" + String.format(getString("entryDescNewDHull"), multStr);
 					highlights.add(multStr);
 				}
+				 */
 				if (dmodsIncreased) {
 					int delta = dmods - dmodsOld;
-					float dmodMult = Math.min(delta * COMPENSATION_PER_DMOD, 1);
-					amount += baseAmount * dmodMult;
-					String multStr = StringHelper.toPercent(dmodMult);
+					//float dmodMult = Math.min(delta * COMPENSATION_PER_DMOD, 1);
+					float partsCost = getDGPCostPerDMod(member) * delta;
+					amount += partsCost;
+					String partsCostStr = Misc.getDGSCredits(partsCost);
 					try {
-						text += "\n" + String.format(getString("entryDescMoreDMods"), multStr);
-						highlights.add(multStr);
+						text += "\n" + String.format(getString("entryDescMoreDModsV2"), partsCostStr);
+						highlights.add(partsCostStr);
 					} catch (FormatFlagsConversionMismatchException ex) {
 						//log.error("wtf " + ex.getFlags() + ", " + ex.getConversion());
 					}
@@ -331,6 +336,12 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 		return totalPayment;
 	}
 
+	protected float getDGPCostPerDMod(FleetMemberAPI member) {
+		int dgps = member.getHullSpec().getPartsPerDmod();
+		float costPerPart = Global.getSettings().getCommoditySpec(Commodities.PARTS).getBasePrice();
+		return dgps * costPerPart * DGP_PAYOUT_MULT;
+	}
+
 	public static int countDMods(FleetMemberAPI member) {
 		int dmods = 0;
 		for (String mod : member.getVariant().getPermaMods()) {
@@ -342,6 +353,12 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 		}
 		log.info("Fleet member " + member.getShipName() + " has " + dmods + " D-mods");
 		return dmods;
+	}
+
+	public static float getInsuranceMult() {
+		float mult = NexConfig.playerInsuranceMult;
+		if (Misc.isExtended()) mult *= 0.5f;
+		return mult;
 	}
 		
 	protected void advancePoliciesAndClaims(float days) {
@@ -393,12 +410,6 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 			}
 		}
 		claimsHistory.removeAll(claimsToRemove);
-	}
-
-	public void reverseCompatibility() {
-		if (!Global.getSector().getListenerManager().hasListener(this)) {
-			Global.getSector().getListenerManager().addListener(this);
-		}
 	}
 	
 	@Override
@@ -641,7 +652,7 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 		TooltipMakerAPI section = info.beginImageWithText("graphics/icons/intel/fleet_log3.png", 32);
 		section.setBulletedListMode(BaseIntelPlugin.BULLET);
 		section.addPara(getString("helpPara1-1"), pad, h, POLICY_TERM + "");
-		section.addPara(getString("helpPara1-2"), pad, h, NexConfig.playerInsuranceMult + "", 
+		section.addPara(getString("helpPara1-2"), pad, h, getInsuranceMult() + "",
 				StringHelper.toPercent(BASE_PREMIUM_RATIO));
 		section.addPara(getString("helpPara1-3"), pad, h, RENEW_ADVANCE_TIME + "", POLICY_TERM + "");
 		info.addImageWithText(opad);
@@ -653,8 +664,7 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 		section.setBulletedListMode(BaseIntelPlugin.BULLET);
 		section.addPara(getString("helpPara2-1"), pad);
 		section.addPara(getString("helpPara2-2"), pad, h, 
-				StringHelper.toPercent(COMPENSATION_PER_DMOD), 
-				StringHelper.toPercent(Global.getSettings().getFloat("nex_insurance_newDHullMult")));
+				StringHelper.toPercent(DGP_PAYOUT_MULT));
 		section.addPara(getString("helpPara2-3"), pad);
 		info.addImageWithText(opad);
 		info.setBulletedListMode(null);
@@ -735,9 +745,8 @@ public class InsuranceIntelV2 extends BaseIntelPlugin implements ColonyInteracti
 		
 		info.addSectionHeading(getString("headerTitle"), faction.getBaseUIColor(), 
 			faction.getDarkUIColor(), com.fs.starfarer.api.ui.Alignment.MID, opad);
-		
-		float insurMult = NexConfig.playerInsuranceMult;	
-		info.addPara(getString("descInsuranceMult"), opad, h, insurMult + "");
+
+		info.addPara(getString("descInsuranceMult"), opad, h, getInsuranceMult() + "");
 		
 		String premiumMult = String.format("%.2f", calcPremiumMult());
 		info.addPara(getString("descPremiumMult"), pad, h, premiumMult);

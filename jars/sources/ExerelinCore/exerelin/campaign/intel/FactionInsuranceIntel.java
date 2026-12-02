@@ -118,7 +118,7 @@ public class FactionInsuranceIntel extends BaseIntelPlugin {
 
 	protected float calculatePayout(List<OfficerDataAPI> deadOfficers, Map<FleetMemberAPI, Integer[]> disabledOrDestroyedMembers) {
 		float totalPayment = 0f;
-		float mult = NexConfig.playerInsuranceMult;
+		float mult = InsuranceIntelV2.getInsuranceMult();
 		if (SectorManager.getManager().isHardMode())
 			mult *= HARD_MODE_MULT;
 
@@ -320,7 +320,7 @@ public class FactionInsuranceIntel extends BaseIntelPlugin {
 		info.addSectionHeading(getString("headerBreakdown"), faction.getBaseUIColor(), 
 			faction.getDarkUIColor(), com.fs.starfarer.api.ui.Alignment.MID, opad);
 		
-		float mult = NexConfig.playerInsuranceMult;
+		float mult = InsuranceIntelV2.getInsuranceMult();
 		if (SectorManager.getManager().isHardMode())
 			mult *= HARD_MODE_MULT;
 		
