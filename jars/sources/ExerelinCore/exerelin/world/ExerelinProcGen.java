@@ -2048,6 +2048,7 @@ public class ExerelinProcGen {
 		if (homeworld != null) SectorManager.setHomeworld(homeworld.entity);
 		
 		SectorManager.reinitLiveFactions();
+		// random sector only; Corvus mode does this in ExerelinModPlugin.onNewGameAfterEconomyLoad()
 		DiplomacyManager.initFactionRelationships(false);
 	}
 	

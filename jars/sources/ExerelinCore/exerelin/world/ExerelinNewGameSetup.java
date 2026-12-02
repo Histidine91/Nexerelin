@@ -404,7 +404,6 @@ public class ExerelinNewGameSetup implements SectorGeneratorPlugin
 
 		DiplomacyManager.getManager().setStartRelationsMode(setupData.startRelationsMode);
 		DiplomacyManager.getManager().setApplyStartRelationsModeToPirates(setupData.applyStartRelationsModeToPirates);
-		DiplomacyManager.initFactionRelationships(false);
 
 		SectorManager.getManager().setCorvusMode(corvusMode);
 		SectorManager.getManager().setHardMode(setupData.hardMode);
