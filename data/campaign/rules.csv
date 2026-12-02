@@ -2,6 +2,7 @@ id,trigger,conditions,script,text,options,notes
 #RULESET_NAME Nexerelin,,,,,,
 ,,,,,,
 # NGC options,,,,,,
+"# init, text intro",,,,,,
 NexOnNewGameCreationStart,BeginNewGameCreation,!$doesFakeVariableExist score:999,"FireBest ExerelinNGCIntroPicker
 NGCGetExerelinDefaults true",,,
 NexOnNewGameCreationStartExt,BeginNewGameCreationExt,!$doesFakeVariableExist score:999,"$extendedMode = true
@@ -58,6 +59,7 @@ FireAll ExerelinNGCOptions",Configure the Sector?,,"make sure this runs once per
 ExerelinNewGameOptionsBackToMain,NewGameOptionSelected,$option==exerelinNGCOptionsBack,"Nex_VisualCustomPanel clear
 Nex_NGCSetupData save
 FireAll ExerelinNGCOptions",,,
+# main menu,,,,,,
 ExerelinNewGameOptionsPopulate,ExerelinNGCOptions,,"SetShortcut exerelinNGCOptionsDone RETURN
 Nex_AddOptionConfirmation nex_NGCResetSetupData ""Reset new game settings to defaults?"" ""Yes"" ""No""",,"exerelinNGCOptionsDone:Proceed
 7:exerelinNGCSectorOptions:Sector generation
@@ -81,7 +83,7 @@ ExerelinNewGameChoicesDev,ExerelinNGCOptions,$global.isDevMode,,,"99:nex_NGCDevS
 nex_NGCResetSetupData,NewGameOptionSelected,$option==nex_NGCResetSetupData,"Nex_NGCSetupData reset
 FireAll ExerelinNGCOptions",,,
 ExerelinNewGameOptionsDone,NewGameOptionSelected,$option==exerelinNGCOptionsDone,FireBest ExerelinNGCStep2,,,
-,,,,,,
+# option menus,,,,,,
 nex_NGCFactionToggleMenu,NewGameOptionSelected,$option==nex_NGCFactionToggleMenu,"Nex_VisualCustomPanel create true
 Nex_NGCFactionToggleV2 listFactions
 SetShortcut nex_NGCFactionToggleMenu_leave ESCAPE",,nex_NGCFactionToggleMenu_leave:Back,
@@ -127,6 +129,7 @@ nex_NGCCustomScenarioMenu,NewGameOptionSelected,$option==nex_NGCCustomScenarioMe
 nex_NGCCustomScenarioSelected,NewGameOptionSelected,"Nex_OptionStartsWith ""nex_NGCCustomScenario_""","Nex_NGCCustomScenario select
 FireAll ExerelinNGCOtherOptions",,,
 ,,,,,,
+"# step 2: pick starting faction (or a custom start, or a legacy start)",,,,,,
 nex_NGCFactionSelection,ExerelinNGCStep2,,Nex_NGCListFactions listGroups,Which faction would you like to join?,,
 nex_NGCFactionsBackToGroups,NewGameOptionSelected,$option==nex_NGCFactionsBack,Nex_NGCListFactions listGroups,,,
 nex_NGCListFactionsByGroup,NewGameOptionSelected,"Nex_OptionStartsWith ""nex_NGCListFactionsGroup_""",Nex_NGCListFactions listFactions,,,
@@ -168,6 +171,7 @@ FireAll ExerelinNGCStep3",,,
 nex_NGCCustomStart,NewGameOptionSelected,$option == nex_NGCCustomStart,Nex_NGCCustomStart menu,,1:nex_NGCDone:Done,
 nex_NGCCustomStartByTrigger,Nex_NGCCustomStartMenu,,Nex_NGCCustomStart menu,,,
 ,,,,,,
+# step 3: starting ships,,,,,,
 nex_NGCPickStartingShips,ExerelinNGCStep3,,"Nex_NGCStartFleetOptionsV2
 FireBest Nex_NGCStartFactionFlavor",,,
 nex_NGCFactionFlavor,Nex_NGCStartFactionFlavor,$nex_lastSeenFactionForDesc != $playerFaction,"Nex_NGCPrintFactionDesc
@@ -215,18 +219,19 @@ Nex_NGCCustomStart menu",,,
 ,,,,,,
 nex_NGCCustomStartSelection,NewGameOptionSelected,"Nex_OptionStartsWith ""nex_NGCCustomStart_""",Nex_NGCCustomStart select,,,
 ,,,,,,
-nex_NGCFinalize,ExerelinNGCStep4,,"AddText ""Starting experience and assets?""
+"# step 4: starting XP, credits, officers",,,,,,
+nex_NGCStartingResources,ExerelinNGCStep4,,"AddText ""Starting experience and assets?""
 Nex_NGCStartResources createOptions
 SetShortcut nex_NGCStartBack ESCAPE",,"nex_NGCStartEnsign:Ensign (20,000 credits, level 1)
 nex_NGCStartLieutenant:Lieutenant (75,000 credits, level 3, one officer)
 nex_NGCStartCommander:Commander (250,000 credits, level 6, two officers, one operative)
 nex_NGCCustomResourcesStart:Custom...",
-nex_NGCFinalizeSuper,ExerelinNGCStep4,$option == nex_NGCFleetSuper,"AddText ""Starting experience and assets?""
+nex_NGCStartingResourcesSuper,ExerelinNGCStep4,$option == nex_NGCFleetSuper,"AddText ""Starting experience and assets?""
 Nex_NGCStartResources createOptions
 SetShortcut nex_NGCStartBack ESCAPE",,"nex_NGCStartAgent:Agent (20,000 credits, level 1)
 nex_NGCStartSpecialAgent:Special Agent (75,000 credits, level 3)
 nex_NGCCustomResourcesStart:Custom...",
-nex_NGCFinalizeSurvival,ExerelinNGCStep4,$nex_lastSelectedFleetType == SURVIVAL,"AddText ""Starting experience and assets?""
+nex_NGCStartingResourcesSurvival,ExerelinNGCStep4,$nex_lastSelectedFleetType == SURVIVAL,"AddText ""Starting experience and assets?""
 SetShortcut nex_NGCStartBack ESCAPE",,"nex_NGCStartSurvivor:Survivor (12,500 credits, level 1)
 nex_NGCStartBack:Back",
 nex_NGCBackFromBackgroundSkipStartingResources,ExerelinNGCStep4,"$option == nex_NGCBackgroundGoBack
@@ -299,6 +304,7 @@ Nex_IsNull $nex_lastSelectedFleetType","NGCClearStartingGear
 Nex_NGCCustomStart unset
 FireBest Nex_NGCCustomStartMenu",,,
 ,,,,,,
+# step 5 (final): background selection,,,,,,
 nex_NGCSelectBackground,NewGameBackgroundSelection,,Nex_NGCBackgroundSelection selectBackground,,,
 nex_NGCSelectBackgroundFinished,NewGameOptionSelected,$option == nex_NGCDoneWithBackground,"Nex_NGCBackgroundSelection confirmSelection
 $option = nex_NGCDone
@@ -319,6 +325,7 @@ Nex_NGCFinalize
 Nex_NGCSetupData save
 NGCDone",,,
 ,,,,,,
+# extra (follows from step 2): legacy starts,,,,,,
 nex_NGCLegacyStart,NewGameOptionSelected,$option == nex_NGCLegacyStart,"NGCAddCredits 2000
 $nex_legacyStart = true
 NGCSetFreeStart true
