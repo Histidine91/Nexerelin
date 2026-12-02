@@ -18,7 +18,7 @@
 			"name":"Sindrian Diktat",
 			"image":"graphics/icons/missions/the_usurpers.png",
 			"sortKey":"AAAA_sindrianDiktat",
-			"quests":["usurpers"],
+			"quests":["usurpers", "sevenSons"],
 		},
 		"misc":{
 			"name":"Misc. vanilla",
@@ -117,7 +117,7 @@
 			"name":"At the Gates",
 			"tooltip":"The player unlocks the Gates with the power of the Janus Device.",
 			"idsToForceOnWhenEnabled":["transverseJump", "kallichore", "coureuse", "ziggurat"],
-			"peopleToUnhide":["horus_yaribay"],
+			"peopleToUnhide":["horus_yaribay", "cydonia"],
 			"sectorMemFlags":{
 				"$gaATG_missionGiven":true,
 				"$gaATG_missionCompleted":true,
@@ -217,7 +217,8 @@
 		},
 		"usurpers":{
 			"name":"The Usurpers",
-			"tooltip":"The player explores the shadows of Diktat politics.\n\nThis will grant three ==Kinetic Blasters==, a ==Gigacannon==, and an ==Executor-class battleship==.",
+			"tooltip":"The player explores the shadows of Diktat politics.\n\nThis will grant three ==Kinetic Blasters==, a ==Gigacannon==, and an ==Executor-class battleship== (a ==Falcon (LG)== in Survival mode).\n\nHyder's position is relatively secure.",
+			"idsToForceOffWhenDisabled":["sevenSons"],
 			"plugin":"exerelin.campaign.questskip.UsurpersQuestSkipPlugin",
 			"peopleToUnhide":["macario"],
 			"sectorMemFlags":{
@@ -239,6 +240,65 @@
 				"$metHyder":true,
 				"$metMacario":true,
 				"$metRam":true
+			}
+		},
+		"sevenSons":{
+			"name":"Seven Sons",
+			"tooltip":"The player locates the seven sons of Andrada.\n\nHercules remains at the Academy.\n\nLeonidas, Crasis and Aureolin come into the player's possession.\n\nMoroz sets his sights alone on Macario.\n\nThe player did not promise to back Fortuna Kato.",
+			"idsToForceOnWhenEnabled":["usurpers"],
+			"plugin":"exerelin.campaign.questskip.SevenSonsQuestSkipPlugin",
+			"peopleToUnhide":["cydonia", "fortuna_kato", "ko_jove"],
+			"sectorMemFlags":{
+				"$sd7s_decryptedAndradaFiles":true,
+				"$sd7s_foundAchilles":true,
+				"$sd7s_foundHector":true,
+				"$sd7s_foundHercules":true,
+				"$sd7s_foundJason":true,
+				"$sd7s_foundLeonidas":true,
+				"$sd7s_foundPericles":true,
+				"$sd7s_foundPerseus":true,
+				"$sd7s_missionCompleted":true,
+				
+				"$sd7s_gotAchillesCommsID":true,
+				"$sd7s_qarasCapturedGoon":true,
+				"$sd7s_qarasGotGangVisitPermission":true,
+				"$sd7s_qarasGotGangVisitPermissionJove":true,
+				"$sd7s_qarasNeedGangVisitPermission":true,
+				"$sd7s_qarasFoundDiktatAgentCommLog":true,
+				"$sd7s_heardCydoniaRant":true,
+				"$sd7s_irkallaResolvedAIs":true,
+				"$sd7s_knowSonsTargeted":true,
+				"$sd7s_resolvedLeonidas":true,
+				"$sd7s_toldBlancMacarioLeaked":true
+			},
+			"playerMemFlags":{
+				"$metAchillesAndrada":true,
+				"$metFortunaKato":true,
+				"$metHerculesAndrada":true,
+				"$metGalluBlanc":true,
+				"$metKOjove":true,
+				"$metMaeusMoroz":true,
+				"$sd7s_readAchilles":true,
+				"$sd7s_readHector":true,
+				"$sd7s_readHercules":true,
+				"$sd7s_readJason":true,
+				"$sd7s_readLeonidas":true,
+				"$sd7s_readPericles":true,
+				"$sd7s_readPerseus":true,
+				
+				"$preSD7S_interestMystery":true,
+				"$sd7s_heardAchillesBarFight":true,
+				"$sd7s_heardFortunaKatoHannanPlan":true,
+				"$sd7s_irkallaAItookAsPrize":true,
+				"$sd7s_gotBlancOnPerseus":true,
+				"$sd7s_gotMaeusMorozCommsID":true,
+				"$sd7s_maeusWillFightDolosRogue":true,
+				"$sd7s_toldFortunaKatoNeutral":true,
+				"$sd7s_toldMaeusSome":true,
+				"$sd7s_toldMorozDidntDoIt":true,
+				"$sd7s_toldMorozDidntDoItBelieved":true,
+				"$sd7s_tookLeonidas":true,
+				"$sd7s_triedToAskCydoniaAboutPerseus":true
 			}
 		},
 		
