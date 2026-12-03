@@ -1442,6 +1442,7 @@
 		"invPointStats_ongoingEvents":"Ongoing events count",
 		"invPointStats_revanche":"Decaying revanche bonus",
 		"invPointStats_numberEnemies":"Number of enemies",
+		"invPointStats_survivalMult":"Survival mode",
 	},
 	"nex_industry":{
 		"effect_synchrotron":"Increases fuel production output by %s units.",

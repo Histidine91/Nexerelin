@@ -12,6 +12,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
+import com.fs.starfarer.api.util.Misc;
 import exerelin.campaign.SectorManager;
 import exerelin.campaign.fleets.InvasionFleetManager;
 import exerelin.campaign.intel.diplomacy.DiplomacyProfileIntel;
@@ -263,6 +264,9 @@ public abstract class ResourcePoolManager extends BaseIntelPlugin {
 
 			incrementStat.modifyMult("factionConfig", config.invasionPointMult, InvasionFleetManager.getPointSourceDesc("factionMult"));
 			incrementStat.modifyMult("globalConfig", InvasionFleetManager.BASE_INVASION_COST/NexConfig.pointsRequiredForInvasionFleet, InvasionFleetManager.getPointSourceDesc("globalMult"));
+			if (Misc.isExtended()) {
+				incrementStat.modifyMult("survival", Global.getSettings().getFloat("nex_fleetPoolSurvivalMult"), InvasionFleetManager.getPointSourceDesc("survivalMult"));
+			}
 
 			float increment = incrementStat.getModifiedValue();
 			faction.getMemoryWithoutUpdate().set(getPointsLastTickMemoryKey(), increment, 3);
