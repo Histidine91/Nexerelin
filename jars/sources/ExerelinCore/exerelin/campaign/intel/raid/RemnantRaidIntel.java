@@ -98,6 +98,8 @@ public class RemnantRaidIntel extends NexRaidIntel {
 				   new RemnantRaidFleetInteractionConfigGen());
 			fleet.getMemoryWithoutUpdate().set(EncounterLootHandler.FLEET_MEMORY_KEY, "remnant");
 		}
+
+		fleet.getMemoryWithoutUpdate().set(MEM_KEY_OFFENSIVE_TARGET_MARKET, target);
 		
 		return fleet;
 	}

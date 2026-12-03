@@ -8,6 +8,7 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.MutableStat;
 import com.fs.starfarer.api.combat.MutableStat.StatMod;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.CoreReputationPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.rulecmd.Nex_IsFactionRuler;
 import com.fs.starfarer.api.impl.campaign.tutorial.TutorialMissionIntel;
@@ -25,6 +26,7 @@ import exerelin.campaign.diplomacy.DiplomacyTraits.TraitIds;
 import exerelin.campaign.intel.MilestoneTracker;
 import exerelin.campaign.intel.diplomacy.DiplomacyIntel;
 import exerelin.campaign.intel.diplomacy.DiplomacyProfileIntel;
+import exerelin.campaign.intel.fleets.OffensiveFleetIntel;
 import exerelin.utilities.*;
 import exerelin.world.VanillaSystemsGenerator;
 import lombok.Getter;
@@ -1100,6 +1102,32 @@ public class DiplomacyManager extends BaseCampaignEventListener implements Every
         
         modifyWarWeariness(winFactionId, winnerLosses);
         modifyWarWeariness(loseFactionId, loserLosses);
+
+        checkForPlayerCombatWithWarFleet(battle);
+    }
+
+    public void checkForPlayerCombatWithWarFleet(BattleAPI battle) {
+        Map<FactionAPI, Float> relevantKills = new HashMap<>();
+        if (!battle.isPlayerInvolved()) return;
+        for (CampaignFleetAPI fleet : battle.getNonPlayerSide()) {
+            MarketAPI target = (MarketAPI)fleet.getMemoryWithoutUpdate().get(OffensiveFleetIntel.MEM_KEY_OFFENSIVE_TARGET_MARKET);
+            if (target != null && target.getFaction().isHostileTo(fleet.getFaction())) {
+                float fpDestroyed = 0;
+                for (FleetMemberAPI loss : Misc.getSnapshotMembersLost(fleet)) {
+                    fpDestroyed += loss.getFleetPointCost();
+                }
+                NexUtils.modifyMapEntry(relevantKills, target.getFaction(), fpDestroyed);
+            }
+        }
+        if (!relevantKills.isEmpty()) {
+            for (FactionAPI faction : relevantKills.keySet()) {
+                float kills = relevantKills.get(faction);
+                float repFP = (int)(kills * battle.getPlayerInvolvementFraction());
+                ReputationActionResponsePlugin.ReputationAdjustmentResult rep = Global.getSector().adjustPlayerReputation(
+                        new CoreReputationPlugin.RepActionEnvelope(CoreReputationPlugin.RepActions.SYSTEM_BOUNTY_REWARD, repFP, null, null, false, false),
+                        faction.getId());
+            }
+        }
     }
             
     @Override

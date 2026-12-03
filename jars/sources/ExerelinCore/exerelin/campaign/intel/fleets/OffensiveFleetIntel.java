@@ -57,6 +57,7 @@ public abstract class OffensiveFleetIntel extends RaidIntel implements RaidDeleg
 	
 	public static final String MEM_KEY_ACTION_DONE = "$nex_raidActionDone";
 	public static final String MEM_KEY_OFFENSIVE_COOLDOWN = "$nex_offensiveFleetCooldown";
+	public static final String MEM_KEY_OFFENSIVE_TARGET_MARKET = "$nex_targetMarket";
 	public static final Object ENTERED_SYSTEM_UPDATE = new Object();
 	public static final Object OUTCOME_UPDATE = new Object();
 	public static final Object BUTTON_AUTO_DEF_FLEET = new Object();
@@ -870,6 +871,8 @@ public abstract class OffensiveFleetIntel extends RaidIntel implements RaidDeleg
 		fleet.setLocation(market.getPrimaryEntity().getLocation().x, market.getPrimaryEntity().getLocation().y);
 		
 		fleet.addScript(createAssignmentAI(fleet, route));
+
+		fleet.getMemoryWithoutUpdate().set(MEM_KEY_OFFENSIVE_TARGET_MARKET, target);
 		
 		return fleet;
 	}

@@ -1,6 +1,7 @@
 package exerelin.campaign.intel.fleets;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.CoreUITabId;
 import com.fs.starfarer.api.impl.campaign.intel.group.BlockadeFGI;
 import com.fs.starfarer.api.impl.campaign.intel.group.FGBlockadeAction;
@@ -38,6 +39,12 @@ public class NexBlockadeFGI extends BlockadeFGI {
             setFailedButNotDefeated(true);
             abort();
         }
+    }
+
+    @Override
+    protected void configureFleet(int size, CampaignFleetAPI fleet) {
+        super.configureFleet(size, fleet);
+        fleet.getMemoryWithoutUpdate().set(OffensiveFleetIntel.MEM_KEY_OFFENSIVE_TARGET_MARKET, this.wrapper.target);
     }
 
     @Override
