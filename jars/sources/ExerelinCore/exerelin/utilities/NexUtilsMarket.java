@@ -540,6 +540,8 @@ public class NexUtilsMarket {
 		}
 		if (!ind.canUpgrade() && !force) return false;
 
+		if (ind.getId().equals(upgradeId)) return false;
+
 		if (ind.isBuilding()) {
 			if (ind.isUpgrading()) {
 				// already in upgrade
@@ -550,6 +552,12 @@ public class NexUtilsMarket {
 		}
 
 		//log.info(String.format("Attempting industry upgrade from %s to %s", ind.getId(), upgradeId));
+		if (Global.getSettings().getIndustrySpec(upgradeId) == null) {
+			String err = String.format("Industry %s (upgrading from %s on %s) does not exist, report this", upgradeId, ind.getId(), ind.getMarket().getName());
+			Global.getSector().getCampaignUI().addMessage(err, Misc.getNegativeHighlightColor());
+			log.error(err);
+			return false;
+		}
 		String prevUpgradeId = ind.getSpec().getUpgrade();
 		if (upgradeId.equals(prevUpgradeId)) {	// am I too fussy?
 			ind.startUpgrading();
