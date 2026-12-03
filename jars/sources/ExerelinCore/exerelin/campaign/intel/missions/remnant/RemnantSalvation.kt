@@ -20,6 +20,8 @@ import com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.RepActions
 import com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin
 import com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin.DerelictShipData
 import com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin.DerelictType
+import com.fs.starfarer.api.impl.campaign.ExplosionEntityPlugin.ExplosionFleetDamage
+import com.fs.starfarer.api.impl.campaign.ExplosionEntityPlugin.ExplosionParams
 import com.fs.starfarer.api.impl.campaign.FleetEncounterContext
 import com.fs.starfarer.api.impl.campaign.FleetInteractionDialogPluginImpl.*
 import com.fs.starfarer.api.impl.campaign.events.OfficerManagerEvent
@@ -45,13 +47,11 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI
 import com.fs.starfarer.api.util.DelayedActionScript
 import com.fs.starfarer.api.util.Misc
 import com.fs.starfarer.api.util.WeightedRandomPicker
-import com.fs.starfarer.loading.specs.PlanetSpec
 import exerelin.campaign.DiplomacyManager
 import exerelin.campaign.PlayerFactionStore
 import exerelin.campaign.SectorManager
 import exerelin.campaign.battle.NexAutoresolveListener
 import exerelin.campaign.fleets.InvasionFleetManager
-import exerelin.campaign.graphics.BombardmentAnimationV2
 import exerelin.campaign.intel.merc.MercContractIntel
 import exerelin.campaign.intel.missions.BuildStation.SystemUninhabitedReq
 import exerelin.plugins.ExerelinCampaignPlugin
@@ -103,8 +103,9 @@ open class RemnantSalvation : HubMissionWithBarEvent(), FleetEventListener {
         protected set
 
     companion object {
-        @JvmField var SALVATION_ENABLED = true;
-        @JvmField var DEBUG_MODE = false;
+        const val SALVATION_ENABLED = true
+        const val DEBUG_MODE = false
+        const val USE_VANILLA_PK = true
         const val STAT_MOD_ID = "nex_remSalvation_mod";
 
         @JvmField val log : Logger = Global.getLogger(RemnantSalvation::class.java)
@@ -303,30 +304,7 @@ open class RemnantSalvation : HubMissionWithBarEvent(), FleetEventListener {
 
     protected fun convertPlanet(planet : PlanetAPI, newType : String) {
         val allSpecs: Iterator<*> = Global.getSettings().allPlanetSpecs.iterator()
-        var myspec = planet.spec
-        while (allSpecs.hasNext()) {
-            val spec = allSpecs.next() as PlanetSpecAPI
-            if (spec.planetType == newType) {
-                myspec.atmosphereColor = spec.atmosphereColor
-                myspec.atmosphereThickness = spec.atmosphereThickness
-                myspec.atmosphereThicknessMin = spec.atmosphereThicknessMin
-                myspec.cloudColor = spec.cloudColor
-                myspec.cloudRotation = spec.cloudRotation
-                myspec.cloudTexture = spec.cloudTexture
-                myspec.glowColor = spec.glowColor
-                myspec.glowTexture = spec.glowTexture
-                myspec.iconColor = spec.iconColor
-                myspec.planetColor = spec.planetColor
-                myspec.starscapeIcon = spec.starscapeIcon
-                myspec.texture = spec.texture
-                myspec.isUseReverseLightForGlow = spec.isUseReverseLightForGlow
-                (myspec as PlanetSpec).planetType = newType
-                myspec.name = spec.name
-                myspec.descriptionId = (spec as PlanetSpec).descriptionId
-                break
-            }
-        }
-        planet.applySpecChanges()
+        planet.changeType(newType, genRandom)
         val market = planet.market;
         market.removeCondition(Conditions.MILD_CLIMATE)
         market.removeCondition(Conditions.FARMLAND_POOR)
@@ -347,9 +325,47 @@ open class RemnantSalvation : HubMissionWithBarEvent(), FleetEventListener {
         if (targetPKed) return; // already done the deed
 
         val planet = target!!.planetEntity
-        BombardmentAnimationV2.addBombardVisual(planet, 6f, Color(255, 128, 96, 255))
-        DecivTracker.decivilize(target, true, true)
-        target!!.addCondition(Conditions.POLLUTION)
+
+        if (USE_VANILLA_PK) {
+            DecivTracker.removeColony(target, false)    // kill it now so the explosion script constructor doesn't do SD Civil War stuff
+            GenericPlanetExplosionScript(target!!.planetEntity, "nex_planet_gilead_pked")
+            target!!.removeCondition(Conditions.FARMLAND_RICH)
+            target!!.removeCondition(Conditions.MILD_CLIMATE)
+            target!!.removeCondition(Conditions.HABITABLE)
+            target!!.addCondition(Conditions.EXTREME_TECTONIC_ACTIVITY)
+            target!!.addCondition(Conditions.VERY_HOT);
+        } else {
+            //BombardmentAnimationV2.addBombardVisual(planet, 6f, Color(255, 128, 96, 255))
+            val cl = planet.containingLocation
+            val loc = planet.location
+
+            val size = planet.radius + 150f
+            val color = Color(255, 165, 100)
+            val params = ExplosionParams(color, cl, loc, size, 2f)
+            params.baseSizeMult = 2.5f
+            params.initialRadiusMult = 3f
+            params.initialHitGlowMult = 5f
+            params.particleNumMult = 6f
+            params.useInitialSqrtParticleDistribution = true
+            params.explosionSoundId = "planet_explosion"
+            params.damage = ExplosionFleetDamage.MEDIUM
+
+            val explosion = cl.addCustomEntity(
+                Misc.genUID(), "Gilead Explosion",
+                Entities.EXPLOSION, Factions.NEUTRAL, params
+            )
+            explosion.setLocation(loc.x, loc.y)
+
+            DecivTracker.decivilize(target, true, true)
+            target!!.addCondition(Conditions.POLLUTION)
+
+            Global.getSector().addScript(object: DelayedActionScript(0.1f) {
+                override fun doAction() {
+                    convertPlanet(planet, "barren-desert")
+                    planet.customDescriptionId = "nex_planet_gilead_pked"
+                }
+            })
+        }
 
         targetPKed = true
 
@@ -362,19 +378,13 @@ open class RemnantSalvation : HubMissionWithBarEvent(), FleetEventListener {
         fleet2?.memoryWithoutUpdate?.unset("\$genericHail")
         knightFleet?.memoryWithoutUpdate?.unset("\$genericHail")
 
-        Global.getSector().addScript(object: DelayedActionScript(0.1f) {
-            override fun doAction() {
-                convertPlanet(planet, "barren-desert")
-                planet.customDescriptionId = "nex_planet_gilead_pked"
-            }
-        })
-
         makeUnimportant(target, Stage.DEFEND_PLANET)
         sendUpdateIfPlayerHasIntel(null, false)
 
         if (fleet2 != null) {
             RemnantQuestUtils.giveReturnToNearestRemnantBaseAssignments(fleet2, true)
-            fleet2?.addScript(AutoDespawnScript(fleet2));
+            fleet2!!.addScript(AutoDespawnScript(fleet2));
+            fleet2!!.memoryWithoutUpdate.set(MemFlags.MEMORY_KEY_IGNORE_PLAYER_COMMS, true)
         }
 
         Global.getSector().memoryWithoutUpdate["\$nex_remSalvation_endTimestamp"] = Global.getSector().clock.timestamp
