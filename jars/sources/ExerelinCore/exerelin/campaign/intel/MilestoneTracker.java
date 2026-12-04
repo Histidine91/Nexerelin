@@ -120,7 +120,8 @@ public class MilestoneTracker extends BaseIntelPlugin implements ColonyInteracti
 		if (Global.getSector().getCampaignUI().getCurrentInteractionDialog() != null) {
 			//text = Global.getSector().getCampaignUI().getCurrentInteractionDialog().getTextPanel();
 		}
-		Global.getSector().getPlayerStats().addStoryPoints(def.points, text, false);
+		int points = def.getEffectivePoints();
+		if (points > 0) Global.getSector().getPlayerStats().addStoryPoints(points, text, false);
 		this.sendUpdateIfPlayerHasIntel(id, false);
 	}
 	
@@ -193,7 +194,7 @@ public class MilestoneTracker extends BaseIntelPlugin implements ColonyInteracti
 			
 			TooltipMakerAPI pointsText = row.createUIElement(width * 0.25f, ENTRY_HEIGHT, false);
 			pointsText.setParaOrbitronVeryLarge();
-			pointsText.addPara(def.points + "", pad);
+			pointsText.addPara(def.getEffectivePoints() + "", pad);
 			
 			row.addUIElement(pointsText).rightOfTop(text, 0);
 			
@@ -445,6 +446,12 @@ public class MilestoneTracker extends BaseIntelPlugin implements ColonyInteracti
 		public int points;
 		public float order;
 		public boolean spoiler;
+
+		public int getEffectivePoints() {
+			int points = this.points;
+			if (Misc.isExtended() && Global.getSettings().getBoolean("nex_reduceMilestoneSPInSurvival")) points--;
+			return points;
+		}
 
 		@Override
 		public int compareTo(MilestoneDef other) {
