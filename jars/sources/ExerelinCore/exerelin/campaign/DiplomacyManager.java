@@ -1107,8 +1107,8 @@ public class DiplomacyManager extends BaseCampaignEventListener implements Every
     }
 
     public void checkForPlayerCombatWithWarFleet(BattleAPI battle) {
-        Map<FactionAPI, Float> relevantKills = new HashMap<>();
         if (!battle.isPlayerInvolved()) return;
+        Map<FactionAPI, Float> relevantKills = new HashMap<>();
         for (CampaignFleetAPI fleet : battle.getNonPlayerSide()) {
             MarketAPI target = (MarketAPI)fleet.getMemoryWithoutUpdate().get(OffensiveFleetIntel.MEM_KEY_OFFENSIVE_TARGET_MARKET);
             if (target != null && target.getFaction().isHostileTo(fleet.getFaction())) {
@@ -1124,7 +1124,7 @@ public class DiplomacyManager extends BaseCampaignEventListener implements Every
                 float kills = relevantKills.get(faction);
                 float repFP = (int)(kills * battle.getPlayerInvolvementFraction());
                 ReputationActionResponsePlugin.ReputationAdjustmentResult rep = Global.getSector().adjustPlayerReputation(
-                        new CoreReputationPlugin.RepActionEnvelope(CoreReputationPlugin.RepActions.SYSTEM_BOUNTY_REWARD, repFP, null, null, false, false),
+                        new CoreReputationPlugin.RepActionEnvelope(CoreReputationPlugin.RepActions.SYSTEM_BOUNTY_REWARD, repFP, null, null, false, true),
                         faction.getId());
             }
         }
