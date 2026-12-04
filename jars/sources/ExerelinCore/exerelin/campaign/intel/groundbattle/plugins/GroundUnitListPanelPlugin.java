@@ -44,9 +44,13 @@ public class GroundUnitListPanelPlugin extends CustomPanelPluginWithInput implem
 		if (params.get("source") instanceof GroundUnitPanelPlugin gupp) {
 			if (input.isLMBDownEvent()) {
 				liftedUnit = gupp.getUnit();
-				if (!liftedUnit.canMove()) liftedUnit = null;
+				//if (!liftedUnit.canMove()) {  // can still merge so don't block orders
+				if (liftedUnit.isReorganizing()) {
+					liftedUnit = null;
+				}
 			}
 			else if (input.isLMBUpEvent()) {
+				if (liftedUnit == null) return;
 				if (newUnitPanel != null && newUnitPanel.getPosition().containsEvent(input)) {
 					processUnitSplit(liftedUnit);
 				}

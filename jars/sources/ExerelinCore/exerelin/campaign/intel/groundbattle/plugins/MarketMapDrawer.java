@@ -389,7 +389,10 @@ public class MarketMapDrawer {
 			if (params.get("source") instanceof GroundUnitPanelPlugin gupp) {
 				if (input.isLMBDownEvent()) {
 					liftedUnit = gupp.getUnit();
-					if (!liftedUnit.canMove()) liftedUnit = null;
+					//if (!liftedUnit.canMove()) {  // can still merge so don't block orders
+					if (liftedUnit.isReorganizing()) {
+						liftedUnit = null;
+					}
 				}
 				else if (input.isLMBUpEvent()) {
 					IndustryForBattle droppedAt = map.getIFBPanelAtEvent(input);

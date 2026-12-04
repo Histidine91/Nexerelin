@@ -297,6 +297,7 @@ public class UnitOrderDialogPlugin implements InteractionDialogPlugin {
 	}
 
 	public static boolean canConsiderForMerge(GroundUnit unit, GroundUnit other) {
+		if (unit == null || other == null) return false;
 		if (other == unit) return false;
 		if (other.getLocation() != unit.getLocation()) return false;
 		if (other.getType() != unit.getType()) return false;
