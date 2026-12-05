@@ -35,6 +35,7 @@
 	"nex_skipStoryDefault":false,	# also has LunaLib config
 	
 	"nex_keepSModsForRecoveredShips":true,	# note: only affects enemy ships, friendly ships already keep their mods
+	"nex_survivalLoseSModsOnRecoverChance":0,
 	"nex_reduceMilestoneSPInSurvival":true,
 	
 	"nex_enableMiningFleets":true,

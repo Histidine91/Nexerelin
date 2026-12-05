@@ -139,6 +139,7 @@ public class LunaConfigHelper implements LunaSettingsListener {
         addSetting("showStrategicAI", "boolean", NexConfig.showStrategicAI);
         addSetting("enableVictory", "boolean", NexConfig.enableVictory);
         addSetting("keepSModsForRecoveredShips", "boolean", Global.getSettings().getBoolean("nex_keepSModsForRecoveredShips"));
+        addSetting("survivalLoseSModsOnRecoverChance", "float", Global.getSettings().getFloat("nex_survivalLoseSModsOnRecoverChance"), 0f, 1f);
         addSetting("buyShipBasePriceMult", "float", NexConfig.buyShipBasePriceMult, 0.5f, 5f);
         addSetting("buyShipRefundFullSP", "boolean", NexConfig.buyShipRefundFullSP);
         addSetting("allowNPCColonyGrowth", "boolean", NexConfig.allowNPCColonyGrowth);
@@ -268,6 +269,7 @@ public class LunaConfigHelper implements LunaSettingsListener {
         NexConfig.showStrategicAI = (boolean)loadSetting("showStrategicAI", "boolean");
         NexConfig.enableVictory = (boolean)loadSetting("enableVictory", "boolean");
         Global.getSettings().setBoolean("nex_keepSModsForRecoveredShips", (boolean)loadSetting("keepSModsForRecoveredShips", "boolean"));
+        Global.getSettings().setFloat("nex_survivalLoseSModsOnRecoverChance", (float)loadSetting("survivalLoseSModsOnRecoverChance", "float"));
         NexConfig.baseTariffMult = (float)loadSetting("baseTariffMult", "float");
         NexConfig.freeMarketTariffMult = (float)loadSetting("freeMarketTariffMult", "float");
         NexConfig.buyShipBasePriceMult = (float)loadSetting("buyShipBasePriceMult", "float");

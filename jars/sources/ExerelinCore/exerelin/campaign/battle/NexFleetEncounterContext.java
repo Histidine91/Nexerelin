@@ -38,6 +38,7 @@ public class NexFleetEncounterContext extends FleetEncounterContext {
 		if (Global.getSettings().getBoolean("nex_keepSModsForRecoveredShips")) {
 			DataForEncounterSide winnerData = getDataFor(winningFleet);
 			List<FleetMemberData> enemyCasualties = winnerData.getEnemyCasualties();
+			Random random = Misc.getRandom(Global.getSector().getPlayerBattleSeed(), 11);
 			for (FleetMemberData casualty : enemyCasualties) {
 				FleetMemberAPI otherMember = casualty.getMember();
 				
@@ -45,6 +46,11 @@ public class NexFleetEncounterContext extends FleetEncounterContext {
 				if (fleet != null && fleet.getMemoryWithoutUpdate().getBoolean("$nex_noKeepSMods")) 
 				{
 					continue;
+				}
+
+				if (Misc.isExtended()) {
+					float loseChance = Global.getSettings().getFloat("nex_survivalLoseSModsOnRecoverChance");
+					if (random.nextFloat() < loseChance) continue;
 				}
 				
 				ShipVariantAPI variant = otherMember.getVariant();
