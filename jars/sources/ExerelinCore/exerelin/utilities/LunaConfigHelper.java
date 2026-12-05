@@ -38,6 +38,7 @@ public class LunaConfigHelper implements LunaSettingsListener {
         addSetting("agentEventFilterLevel", "int", NexConfig.agentEventFilterLevel, 0, 2);
         addSetting("fleetEventFilterLevel", "int", NexConfig.fleetEventFilterLevel, 0, 2);
         addSetting("intelQueueLevel", "int", NexConfig.nexIntelQueued, 0, 2);
+        addSetting("enableVersionChecker", "boolean", Global.getSettings().getBoolean("nex_enableVersionChecker"));
         addSetting("ngcShowIntro", "boolean", false);
 
         addHeader("hostileFleet", tabFleets);
@@ -186,6 +187,7 @@ public class LunaConfigHelper implements LunaSettingsListener {
         NexConfig.agentEventFilterLevel = (int)loadSetting("agentEventFilterLevel", "int");
         NexConfig.fleetEventFilterLevel = (int)loadSetting("fleetEventFilterLevel", "int");
         NexConfig.nexIntelQueued = (int)loadSetting("intelQueueLevel", "int");
+        Global.getSettings().setBoolean("nex_enableVersionChecker", (boolean)loadSetting("enableVersionChecker", "boolean"));
 
         NexConfig.crewLootMult = (float)loadSetting("crewLootMult", "float");
 

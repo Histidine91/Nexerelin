@@ -3270,6 +3270,8 @@
 		"tooltip_intelQueueLevel":"Makes some intel events be transmitted only when player is near a comm relay, rather than being sent immediately. Level 1 queues some less-important intel; level 2 queues everything that is affected by this setting.",
 		"name_ngcShowIntro":"Always show intro on new game",
 		"tooltip_ngcShowIntro":"Shows the intro text about this mod in the new game dialog. Normally it will only be shown once.",
+		"name_enableVersionChecker":"Enable version checker",
+		"tooltip_enableVersionChecker":"Checks if mod versions are up-to-date on entering a new game or on game load (once per application run). Does not affect LunaLib's own checker.",
 		
 		"name_enableHostileFleetEvents":"Enable hostile fleet events",
 		"tooltip_enableHostileFleetEvents":"If false, should disable all invasions, raids, etc. from this mod. Vanilla events such as pirate raids and colony crises will be unaffected.",
