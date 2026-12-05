@@ -1,0 +1,22 @@
+id,trigger,conditions,script,text,options,notes
+,,,,,,
+# Yesod bar encounter,,,,,,
+nex_SD7SaskYesodBarOtherComPirate,DialogOptionSelected,"$option == sd7s_yesodBarCheck
+$player.fcm_faction == pirates score:3","$market.sd7s_barOfficersExtraHostile = true 0
+$option = sd7s_yesodBarCheck3 0
+FireBest DialogOptionSelected","""Hey,"" one of the junior officers is looking at their datapad, albeit somewhat unsteadily. ""You're..."" their eyes go wide.
+
+""A pirate! $PlayerHeOrShe's a fucking pirate!""",,
+nex_SD7SaskYesodBarOtherComPather,DialogOptionSelected,"$option == sd7s_yesodBarCheck
+$player.fcm_faction == luddic_path score:3","$market.sd7s_barOfficersExtraHostile = true 0
+$option = sd7s_yesodBarCheck3 0
+FireBest DialogOptionSelected","""Hey,"" one of the junior officers is looking at their datapad, albeit somewhat unsteadily. ""You're..."" their eyes go wide.
+
+""A Pather! One of the butchers of Mairaath is here!""",,
+nex_SD7SaskYesodBarOtherCom3ExtraHos,DialogOptionSelected,"$option == sd7s_yesodBarCheck3
+$market.sd7s_barOfficersExtraHostile score:3",,Everyone turns to you with blazing hostility. More than one hand is already reaching for a weapon.,sd7s_yesodBarCheckLeaveEarly:Disengage by executing a series of special maneuvers,
+SD7SyesodBarCheckLeaveEarlyExtraHos,DialogOptionSelected,"$option == sd7s_yesodBarCheckLeaveEarly
+$market.sd7s_barOfficersExtraHostile score:3","$market.sd7s_askedAround++
+BarCMD leaveBar","You expertly turn around and execute a rapid advance in the opposite direction.
+
+Like flowing water, your bodyguards close ranks. The threat of their non-lethal weapons stays the furious Leaguers' assault for a brief moment, just long enough for you to retreat out a side entrance, before they fall back and fall in behind you.",,
