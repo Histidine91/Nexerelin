@@ -5,6 +5,9 @@
     
     "specialForcesMaxFleets":0,
     
+    # factions can add their own to define their own survival starts
+    #"survivalStartPanelHandlerClass":"com.fs.starfarer.api.impl.campaign.rulecmd.newgame.survival.SurvivalStartFleetPanelHandlerImpl",
+    
     "startShipsSolo":[
       ["swp_alastor_sta"],
       ["centurion_Starting"],
