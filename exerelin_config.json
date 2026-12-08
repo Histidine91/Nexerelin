@@ -96,6 +96,7 @@
     "freeMarketTariffMultSurvival":0.8,
     "doubleSubmarketWeapons": false,	# if true, double the amount of weapons generated on most submarkets (old behavior)
     "buyShipBasePriceMult": 1.6,	# in mission with NPCs buying one of your ships
+    "buyShipBasePriceMultSurvival": 1.25,
     
     #"prismInHyperspace": false,	# if false, Prism will get its own star system. Setting to true is likely to crash, not recommended
     "prismMaxWeapons": 27,

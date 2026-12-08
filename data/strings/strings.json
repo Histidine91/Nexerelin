@@ -3448,6 +3448,8 @@
 		
 		"name_buyShipBasePriceMult":"NPC buy ship price mult",
 		"tooltip_buyShipBasePriceMult":"For bar and contact missions where an NPC offers to buy one of your ships.",
+		"name_buyShipBasePriceMultSurvival":"NPC buy ship price mult (survival)",
+		"tooltip_buyShipBasePriceMultSurvival":"",
 		"name_buyShipRefundFullSP":"NPC buy ship: refund full SP",
 		"tooltip_buyShipRefundFullSP":"True: Give one SP for each player-installed S-mod on the ship. False: Give the same bonus XP that would be refunded by scuttling the ship, with 100%% BXP converted to 1 SP.",
 		

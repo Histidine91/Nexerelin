@@ -189,7 +189,7 @@ public class BuyShip extends HubMissionWithBarEvent {
 
 	protected float getPrice() {
 		if (member == null) return 0;
-		return member.getBaseBuyValue() * NexConfig.buyShipBasePriceMult;
+		return member.getBaseBuyValue() * (Misc.isExtended() ? NexConfig.buyShipBasePriceMultSurvival : NexConfig.buyShipBasePriceMult);
 	}
 
 	protected void afterSale(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
