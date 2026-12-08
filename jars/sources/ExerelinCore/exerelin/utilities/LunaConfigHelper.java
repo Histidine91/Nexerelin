@@ -272,6 +272,8 @@ public class LunaConfigHelper implements LunaSettingsListener {
         Global.getSettings().setFloat("nex_survivalLoseSModsOnRecoverChance", (float)loadSetting("survivalLoseSModsOnRecoverChance", "float"));
         NexConfig.baseTariffMult = (float)loadSetting("baseTariffMult", "float");
         NexConfig.freeMarketTariffMult = (float)loadSetting("freeMarketTariffMult", "float");
+        NexConfig.baseTariffMultSurvival = (float)loadSetting("baseTariffMultSurvival", "float");
+        NexConfig.freeMarketTariffMultSurvival = (float)loadSetting("freeMarketTariffMultSurvival", "float");
         NexConfig.buyShipBasePriceMult = (float)loadSetting("buyShipBasePriceMult", "float");
         NexConfig.buyShipRefundFullSP = (boolean)loadSetting("buyShipRefundFullSP", "boolean");
         NexConfig.allowNPCColonyGrowth = (boolean)loadSetting("allowNPCColonyGrowth", "boolean");
