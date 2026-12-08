@@ -2197,6 +2197,8 @@
 		"customFleetCostDesc6":"you cheated not only the game but yourself",
 
 		"survivalFleetButton": "Survival...",
+		"survivalFleetHeader1":"Option",
+		"survivalFleetHeader2":"Possible ships",
 		"survivalFleet1Name":"Freelancer",
 		"survivalFleet1Desc":"You've cobbled together a fleet with a few ==rag-tag frigates== and possibly a ==capable subordinate==.",
 		"survivalFleet2Name":"Mercenary",

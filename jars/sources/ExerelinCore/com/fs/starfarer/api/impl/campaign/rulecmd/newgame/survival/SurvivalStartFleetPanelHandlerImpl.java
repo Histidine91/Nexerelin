@@ -6,6 +6,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
+import com.fs.starfarer.api.ui.Alignment;
 import com.fs.starfarer.api.ui.ButtonAPI;
 import com.fs.starfarer.api.ui.CustomPanelAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
@@ -30,6 +31,7 @@ import java.util.List;
  */
 public class SurvivalStartFleetPanelHandlerImpl implements SurvivalStartFleetPanelHandler {
 
+	public static final int HEADER_HEIGHT = 24;
 	public static final int ROW_HEIGHT = 96;
 	public static final int CHECKBOX_HEIGHT = 64;
 	protected int fleetType = 0;
@@ -38,10 +40,11 @@ public class SurvivalStartFleetPanelHandlerImpl implements SurvivalStartFleetPan
 
 	@Override
 	public void showOptions(CustomPanelAPI panel, CustomDialogDelegate.CustomDialogCallback callback) {
-		float rowPad = 10;
-		float height = getNumTypes() * (ROW_HEIGHT + rowPad);
+		float rowPad = 10, pad = 3;
+		float height = panel.getHeight() - pad;
 		TooltipMakerAPI scroll = panel.createUIElement(panel.getWidth(), height, true);
 
+		addHeaderRow(panel, scroll, rowPad);
 		for (int i=0; i<getNumTypes(); i++) {
 			addRow(panel, scroll, i, rowPad);
 		}
@@ -50,6 +53,23 @@ public class SurvivalStartFleetPanelHandlerImpl implements SurvivalStartFleetPan
 
 	public int getNumTypes() {
 		return 3;
+	}
+
+	public void addHeaderRow(CustomPanelAPI outer, TooltipMakerAPI scroll, float rowPad) {
+		float width = outer.getWidth();
+		float pad = 3;
+		CustomPanelAPI rowPanel = outer.createCustomPanel(width, HEADER_HEIGHT, null);
+
+		TooltipMakerAPI header1TT = rowPanel.createUIElement(width * 0.4f + CHECKBOX_HEIGHT + pad*2, HEADER_HEIGHT, false);
+		header1TT.addSectionHeading(getString("survivalFleetHeader1"), Alignment.MID, pad);
+		rowPanel.addUIElement(header1TT).inTL(0, 0);
+
+		float shipsWidth = width * 0.6f - ROW_HEIGHT - pad*2;
+		TooltipMakerAPI header2TT = rowPanel.createUIElement(shipsWidth, HEADER_HEIGHT, false);
+		header2TT.addSectionHeading(getString("survivalFleetHeader2"), Alignment.MID, pad);
+		rowPanel.addUIElement(header2TT).rightOfTop(header1TT, pad);
+
+		scroll.addCustom(rowPanel, rowPad);
 	}
 
 	public void addRow(CustomPanelAPI outer, TooltipMakerAPI scroll, int index, float rowPad) {
@@ -76,13 +96,10 @@ public class SurvivalStartFleetPanelHandlerImpl implements SurvivalStartFleetPan
 		input.addButton(buttonEntry);
 		buttonEntries.add(buttonEntry);
 		if (index == 0) button.setChecked(true);
-		
 
 		TooltipMakerAPI textTT = rowPanel.createUIElement(width * 0.4f, ROW_HEIGHT, false);
-		String nameId = String.format("survivalFleet%sName", index+1);
-		String descId = String.format("survivalFleet%sDesc", index+1);
-		textTT.addPara(getString(nameId), Misc.getHighlightColor(), pad);
-		MagicTxt.addPara(textTT, getString(descId), pad, Misc.getTextColor(), Misc.getHighlightColor());
+		textTT.addPara(getOptionName(index), Misc.getHighlightColor(), pad);
+		MagicTxt.addPara(textTT, getOptionDesc(index), pad, Misc.getTextColor(), Misc.getHighlightColor());
 		rowPanel.addUIElement(textTT).rightOfTop(buttonTT, pad);
 
 		float shipsWidth = width * 0.6f - ROW_HEIGHT - pad*2;
@@ -91,6 +108,16 @@ public class SurvivalStartFleetPanelHandlerImpl implements SurvivalStartFleetPan
 		rowPanel.addUIElement(shipsTT).rightOfTop(textTT, pad);
 
 		scroll.addCustom(rowPanel, rowPad);
+	}
+
+	protected String getOptionName(int index) {
+		String nameId = String.format("survivalFleet%sName", index+1);
+		return getString(nameId);
+	}
+
+	protected String getOptionDesc(int index) {
+		String descId = String.format("survivalFleet%sDesc", index+1);
+		return getString(descId);
 	}
 
 	protected List<FleetMemberAPI> getShipsToPreview(int index) {
