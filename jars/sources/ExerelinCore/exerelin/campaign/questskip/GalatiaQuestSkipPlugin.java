@@ -49,7 +49,7 @@ public class GalatiaQuestSkipPlugin extends BaseQuestSkipPlugin {
             market.getCommDirectory().getEntryForPerson(baird).setHidden(false);
             market.getCommDirectory().getEntryForPerson(seb).setHidden(false);
             seb.getMemoryWithoutUpdate().set("$metAlready", true);
-            setRepLevelFixed(seb, RepLevel.FRIENDLY);
+            seb.getRelToPlayer().setLevel(RepLevel.FRIENDLY);
 
             setMissionDone("gaTJ", seb);
             if (!kallichore && !coureuse) {
@@ -77,7 +77,7 @@ public class GalatiaQuestSkipPlugin extends BaseQuestSkipPlugin {
         }
 
         if (kallichore || coureuse) {
-            setRepLevelFixed(seb, RepLevel.COOPERATIVE);
+            seb.getRelToPlayer().setLevel(RepLevel.COOPERATIVE);
         }
 
         // if we skipped either KA or FC but not the other, start that other mission

@@ -128,6 +128,7 @@ public abstract class BaseQuestSkipPlugin implements QuestSkipPlugin {
      * @param person
      * @param level
      */
+    @Deprecated
     protected void setRepLevelFixed(PersonAPI person, RepLevel level) {
         if (level == RepLevel.NEUTRAL) {
             person.getRelToPlayer().setRel(0);
