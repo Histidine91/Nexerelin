@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.extern.log4j.Log4j;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.lazywizard.lazylib.JSONUtils;
 
 import java.awt.*;
 import java.util.List;
@@ -108,7 +109,7 @@ public class GBDataManager {
 				if (jsonCondEntry.has("highlights"))
 					def.highlights = NexUtils.JSONArrayToArrayList(jsonCondEntry.getJSONArray("highlights"));
 				if (jsonCondEntry.has("color"))
-					def.color = NexUtils.JSONArrayToColor(jsonCondEntry.getJSONArray("color"));
+					def.color = JSONUtils.toColor(jsonCondEntry.getJSONArray("color"));
 				
 				conditionDefs.add(def);
 				conditionDefsById.put(condId, def);
@@ -132,7 +133,7 @@ public class GBDataManager {
 				def.illustration = jsonAbilityEntry.optString("illustration", null);
 				def.order = jsonAbilityEntry.optInt("order", 100);
 				if (jsonAbilityEntry.has("color"))
-					def.color = NexUtils.JSONArrayToColor(jsonAbilityEntry.getJSONArray("color"));
+					def.color = JSONUtils.toColor(jsonAbilityEntry.getJSONArray("color"));
 				
 				abilityDefs.add(def);
 				abilityDefsById.put(id, def);

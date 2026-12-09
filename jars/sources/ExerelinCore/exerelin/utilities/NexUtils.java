@@ -241,22 +241,6 @@ public class NexUtils
 			return new String[]{};
 		}
 	}
-	
-	public static Color JSONArrayToColor(JSONArray array)
-	{
-		try
-		{
-			float alpha = 255;
-			if (array.length() > 3) alpha = array.getInt(3)/255f;
-			Color color = new Color(array.getInt(0)/255f, array.getInt(1)/255f, array.getInt(2)/255f, alpha);
-			return color;
-		}
-		catch (Exception e)
-		{
-			Global.getLogger(NexUtils.class).error(e);
-			return Color.WHITE;
-		}
-	}
 
 	public static ArrayList<String> JSONArrayToArrayList(JSONArray jsonArray)
 	{
@@ -475,7 +459,7 @@ public class NexUtils
 		@Override
 		public boolean equals(Object obj) {
 			if (obj instanceof PairWithFloatComparator) {
-				return ((PairWithFloatComparator)obj).descending = this.descending;
+				return ((PairWithFloatComparator)obj).descending == this.descending;
 			}
 			return false;
 		}
