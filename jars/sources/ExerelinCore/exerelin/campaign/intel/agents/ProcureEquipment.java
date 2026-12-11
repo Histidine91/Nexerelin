@@ -40,7 +40,7 @@ import static com.fs.starfarer.api.util.Misc.random;
 @NoArgsConstructor
 public class ProcureEquipment extends CovertActionIntel implements HasDestinationDialog {
 
-	public static final float DELIVERY_TIME = 7;
+	public static final float DELIVERY_TIME = 3;
 
 	@Getter	@Setter protected CargoAPI cargo;
 	@Getter @Setter protected float cartPrice;
@@ -172,13 +172,14 @@ public class ProcureEquipment extends CovertActionIntel implements HasDestinatio
 	
 	protected void deliver() {
 		delivered = true;
+		timeToDeliver = null;
 		if (destination.getSubmarket(Submarkets.SUBMARKET_STORAGE) != null) {
 			destination.getSubmarket(Submarkets.SUBMARKET_STORAGE).getCargo().addAll(cargo);
 
 			StoragePlugin plugin = (StoragePlugin)destination.getSubmarket(Submarkets.SUBMARKET_STORAGE).getPlugin();
 			plugin.setPlayerPaidToUnlock(true);
 		} 
-		// if no storage, add as derelict around market
+		// if no storage, add as cargo pods around market
 		else if (destination.getPrimaryEntity() != null) 
 		{
 			createCargoPods();

@@ -228,6 +228,7 @@ public class ProcureShip extends CovertActionIntel implements HasDestinationDial
 	
 	protected void deliver() {
 		delivered = true;
+		timeToDeliver = null;
 		if (destination.getSubmarket(Submarkets.SUBMARKET_STORAGE) != null) {
 			if (ship.isFighterWing())
 				destination.getSubmarket(Submarkets.SUBMARKET_STORAGE).getCargo().addFighters(ship.getHullId(), 1);
