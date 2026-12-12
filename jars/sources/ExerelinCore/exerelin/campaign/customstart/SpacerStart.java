@@ -71,6 +71,8 @@ public class SpacerStart extends CustomStart {
 		ExerelinSetupData.getInstance().easyMode = false;
 		NGCSetPlayerFaction.setFaction(Factions.PLAYER, dialog, memoryMap);
 		ExerelinSetupData.getInstance().freeStart = true;
+		ExerelinSetupData.getInstance().numStartingOfficers = 0;
+		ExerelinSetupData.getInstance().numStartingOperatives = 0;
 		
 		data.addScript(new Script() {
 			public void run() {
