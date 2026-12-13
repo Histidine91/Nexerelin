@@ -15,7 +15,7 @@ FireBest DialogOptionSelected","""Hey,"" one of the junior officers is looking a
 ""A Pather! One of the butchers of Mairaath is here!""",,
 nex_SD7SaskYesodBarOtherCom3ExtraHos,DialogOptionSelected,"$option == sd7s_yesodBarCheck3
 $market.sd7s_barOfficersExtraHostile score:3",,Everyone turns to you with blazing hostility. More than one hand is already reaching for a weapon.,sd7s_yesodBarCheckLeaveEarly:Disengage by executing a series of special maneuvers,
-SD7SyesodBarCheckLeaveEarlyExtraHos,DialogOptionSelected,"$option == sd7s_yesodBarCheckLeaveEarly
+nex_SD7SyesodBarCheckLeaveEarlyExtraHos,DialogOptionSelected,"$option == sd7s_yesodBarCheckLeaveEarly
 $market.sd7s_barOfficersExtraHostile score:3","$market.sd7s_askedAround++
 BarCMD leaveBar","You expertly turn around and execute a rapid advance in the opposite direction.
 
