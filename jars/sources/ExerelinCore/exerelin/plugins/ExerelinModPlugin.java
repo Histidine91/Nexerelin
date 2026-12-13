@@ -251,14 +251,6 @@ public class ExerelinModPlugin extends BaseModPlugin
     protected void reverseCompatibility()
     {
         //NexRouteManager.replaceExistingRouteManager();  // automatically takes over due to xstream alias
-
-        if (VassalManager.getInstance() == null) VassalManager.create();
-
-        for (FactionAPI faction : Global.getSector().getAllFactions()) {
-            if (faction.isHostileTo(faction)) {
-                faction.setRelationship(faction.getId(), 1);
-            }
-        }
     }
     
     // runcode exerelin.plugins.ExerelinModPlugin.debug();
@@ -438,9 +430,15 @@ public class ExerelinModPlugin extends BaseModPlugin
         VersionInfoAPI curr = Global.getSettings().getModManager().getModSpec(ExerelinConstants.MOD_ID).getVersionInfo();
 
         if (last != null) {
-            // TODO: compare versions and apply stuff if needed? this probably ought to be in its own class
+            applyVersionSpecificFixes(last, curr);
         }
         Global.getSector().getMemoryWithoutUpdate().set(MEM_KEY_VERSION, curr);
+    }
+
+    protected void applyVersionSpecificFixes(VersionInfoAPI last, VersionInfoAPI curr) {
+        if (last.getMajor().equals("0") && last.getMinor().equals("12") && last.getPatch().equals("3c")) {
+            Global.getSector().getPlayerFleet().setFaction(Factions.PLAYER, false);
+        }
     }
 
     protected void addTransientScriptsAndListeners(boolean newGame) {

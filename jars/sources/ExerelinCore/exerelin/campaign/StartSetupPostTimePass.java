@@ -631,6 +631,7 @@ public class StartSetupPostTimePass {
 				fleet.setFaction(Factions.INDEPENDENT);
 				inflater.inflate(fleet);
 				fleet.setInflater(null);
+				fleet.setFaction(Factions.PLAYER);
 			}
 		} else {
 			NexUtilsFleet.addDMods(fleet, ExerelinSetupData.getInstance().dModLevel);
