@@ -1,3 +1,15 @@
+Version 0.12.3d
+
+* Add separate buy ship price mult for survival mode (default 1.25; normal mode default is 1.6)
+* Survival start fleet panel gets headers, easier mod support
+* Procure equipment delivery time 7 -> 3 days
+* Fix player fleet having independent faction after selecting certain survival start fleets
+    * This made dead drop and spysat missions impossible to complete
+* Fix ship/equipment delivery repeating indefinitely if made while intel is queued
+* Fix survival mode tariff config values not being read
+* Fix the updated captured planet descriptions not being applied and a post-incident Gilead description being lost
+* Fix previously set starting officer/operative count persisting into a new spacer start
+
 Version 0.12.3c
 
 * Survival mode polish

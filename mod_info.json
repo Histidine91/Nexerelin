@@ -5,10 +5,10 @@
     "version":{
         "major":0,
         "minor":12, 
-        "patch":"3c"
+        "patch":"3d"
     },
     "description":"Join a faction and conquer the Sector!",
-    "gameVersion":"0.98.5a-RC9",
+    "gameVersion":"0.98.5a-RC10",
     "totalConversion":false,
     "jars":["jars/ExerelinCore.jar"],
     "dependencies": [
