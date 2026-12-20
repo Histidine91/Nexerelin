@@ -173,10 +173,10 @@ public class DiplomacyManager extends BaseCampaignEventListener implements Every
             
             eventDefs.add(eventDef);
             eventDefsById.put(eventDef.id, eventDef);
-            
-            if(eventDef.name.equals("Peace Treaty"))
+
+            if (eventDefJson.optBoolean("isPeaceTreatyEvent", false))
                 peaceTreatyEvent = eventDef;
-            else if (eventDef.name.equals("Ceasefire"))
+            else if (eventDefJson.optBoolean("isCeaseFireEvent", false))
                 ceasefireEvent = eventDef;
         }
     }

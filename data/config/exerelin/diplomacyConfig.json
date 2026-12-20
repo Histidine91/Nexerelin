@@ -303,7 +303,8 @@
 			"repLimit":"neutral",
 			"invert":false,
 			"chance":0,	# only occurs when DiplomacyManager calls it directly
-			"desc":"Weary of the fighting, $theFaction and $theOtherFaction have agreed to a cessation of hostilities. Nevertheless, relations remain tense."
+			"desc":"Weary of the fighting, $theFaction and $theOtherFaction have agreed to a cessation of hostilities. Nevertheless, relations remain tense.",
+			"isCeaseFireEvent": true
 		},
 		{
 			"name":"Peace Treaty",
@@ -316,7 +317,8 @@
 			"repLimit":"favorable",
 			"invert":true,
 			"chance":0,	# only occurs when DiplomacyManager calls it directly
-			"desc":"$TheFaction and $theOtherFaction have set aside their differences and signed a lasting peace treaty."
+			"desc":"$TheFaction and $theOtherFaction have set aside their differences and signed a lasting peace treaty.",
+			"isPeaceTreatyEvent": true
 		},
 		
 		# faction-specific
