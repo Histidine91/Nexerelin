@@ -190,7 +190,7 @@ public class Nex_NGCCustomStart extends PaginatedOptionsPlus {
 			
 			List<String> hl = new ArrayList<>(Arrays.asList(factionName, difficulty));
 			List<Color> hlColors = new ArrayList<>(Arrays.asList(faction.getBaseUIColor(), 
-					CustomStartDefs.getDifficultyColor(difficulty)));
+					CustomStartDefs.getDifficultyColorV2(def)));
 			// add disabled tooltip if needed
 			if (!valid) {
 				hl.add(0, tooltipLoadFailure);
