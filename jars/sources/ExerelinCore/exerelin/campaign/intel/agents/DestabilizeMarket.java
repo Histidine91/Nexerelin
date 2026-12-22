@@ -89,7 +89,7 @@ public class DestabilizeMarket extends CovertActionIntel {
 	}
 
 	protected String getSubbedName() {
-		return String.format(getDef().nameForSub, market.getName());
+		return getDef().nameForSub.replace("$marketName", market.getName());
 	}
 	
 	@Override

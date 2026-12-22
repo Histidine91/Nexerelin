@@ -198,7 +198,7 @@ public class DestroyCommodityStocks extends CovertActionIntel {
 
 	@Override
 	protected String getSubbedName() {
-		return String.format(getDef().nameForSub, getCommodityName());
+		return getDef().nameForSub.replace("$commodityName", getCommodityName());
 	}
 
 	@Override

@@ -10,7 +10,9 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Pair;
 import exerelin.utilities.StringHelper;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.lazywizard.lazylib.MathUtils;
 
 import java.awt.*;
@@ -23,7 +25,9 @@ import static exerelin.campaign.CovertOpsManager.NPC_EFFECT_MULT;
 @NoArgsConstructor
 public class SabotageIndustry extends CovertActionIntel {
 	
-	protected Industry industry;
+	@Getter
+    @Setter
+    protected Industry industry;
 	protected float disruptTime;
 
 	public SabotageIndustry(AgentIntel agentIntel, MarketAPI market, Industry industry, FactionAPI agentFaction, 
@@ -31,16 +35,8 @@ public class SabotageIndustry extends CovertActionIntel {
 		super(agentIntel, market, agentFaction, targetFaction, playerInvolved, params);
 		this.industry = industry;
 	}
-	
-	public void setIndustry(Industry industry) {
-		this.industry = industry;
-	}
-	
-	public Industry getIndustry() {
-		return industry;
-	}
-	
-	@Override
+
+    @Override
 	public void activate() {
 		super.activate();
 		if (!industry.canBeDisrupted()) abort();
@@ -122,7 +118,7 @@ public class SabotageIndustry extends CovertActionIntel {
 
 	@Override
 	protected String getSubbedName() {
-		return String.format(getDef().nameForSub, industry.getCurrentName());
+		return getDef().nameForSub.replace("$industryName", industry.getCurrentName());
 	}
 
 	@Override
