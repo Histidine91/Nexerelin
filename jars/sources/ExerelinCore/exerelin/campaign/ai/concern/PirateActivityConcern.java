@@ -45,9 +45,6 @@ public class PirateActivityConcern extends BaseStrategicConcern {
         affectedMarkets.clear();
 
         for (MarketAPI market : Misc.getFactionMarkets(ai.getFaction())) {
-
-            String factionId = market.getFactionId();
-
             if (market.hasCondition(Conditions.PIRATE_ACTIVITY) && market.getFaction().isHostileTo(Factions.PIRATES)) {
                 MarketConditionAPI cond = market.getCondition(Conditions.PIRATE_ACTIVITY);
                 PirateActivity plugin = (PirateActivity)cond.getPlugin();
@@ -115,7 +112,9 @@ public class PirateActivityConcern extends BaseStrategicConcern {
     public LabelAPI createTooltipDesc(TooltipMakerAPI tooltip, CustomPanelAPI holder, float pad) {
         String str = getDef().desc;
         Color hl = Misc.getHighlightColor();
-        return tooltip.addPara(str, pad, hl, affectedMarkets.size() + "");
+
+        var h1 = Misc.getRoundedValue(affectedMarkets.size());
+        return tooltip.addPara(str.replace("$rageActivityCount", h1), pad, hl, h1);
     }
 
     @Override

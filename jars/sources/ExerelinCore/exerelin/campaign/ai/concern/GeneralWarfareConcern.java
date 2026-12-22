@@ -92,7 +92,9 @@ public class GeneralWarfareConcern extends BaseStrategicConcern {
     public LabelAPI createTooltipDesc(TooltipMakerAPI tooltip, CustomPanelAPI holder, float pad) {
         String str = getDef().desc;
         Color hl = Misc.getHighlightColor();
-        return tooltip.addPara(str, pad, hl, hostileFactions.size() + "");
+
+        var h1 = Misc.getRoundedValue(hostileFactions.size());
+        return tooltip.addPara(str.replace("$enemyFactionsCount", h1), pad, hl, h1);
     }
 
     @Override
