@@ -18,7 +18,7 @@
 		},
 		"military_base":{
 			"name":"Military Base",
-			"desc":"Adds a %s to your starting planet.",
+			"desc":"Adds a $industryName to your starting planet.",
 			"cost":20,
 			"params": {	# tries upgrading first, if the industry doesn't exist then it adds
 				"upgrade":"patrolhq",
@@ -31,7 +31,7 @@
 		},
 		"heavy_industry":{
 			"name":"Heavy Industry",
-			"desc":"Adds a %s to your starting planet, or upgrades it if it already exists.",
+			"desc":"Adds a $industryName to your starting planet, or upgrades it if it already exists.",
 			"cost":20,
 			"params": {
 				"upgrade":"heavyindustry",
@@ -44,7 +44,7 @@
 		},
 		"resource_farming":{
 			"name":"Soil Fertilization",
-			"desc":"Upgrades the %s resource level on your starting planet by one. If none exists, will add %s for a %s higher cost. Does nothing on water-surface worlds that rely on aquaculture.",
+			"desc":"Upgrades the $resourceName resource level on your starting planet by one. If none exists, will add $upgradeConditionName for a $noConditionCostPercent%% higher cost. Does nothing on water-surface worlds that rely on aquaculture.",
 			"cost":20,
 			"params": {
 				"type":"farming",	# hardcoded references in class
@@ -56,7 +56,7 @@
 		},
 		"resource_ore":{
 			"name":"Ore Prospecting",
-			"desc":"Upgrades the %s resource level on your starting planet by one. If none exists, will add %s for a %s higher cost.",
+			"desc":"Upgrades the $resourceName resource level on your starting planet by one. If none exists, will add $upgradeConditionName for a $noConditionCostPercent%% higher cost.",
 			"cost":15,
 			"params": {
 				"type":"ore",
@@ -67,7 +67,7 @@
 		},
 		"resource_rare_ore":{
 			"name":"Transplutonics Prospecting",
-			"desc":"Upgrades the %s resource level on your starting planet by one. If none exists, will add %s for a %s higher cost.",
+			"desc":"Upgrades the $resourceName resource level on your starting planet by one. If none exists, will add $upgradeConditionName for a $noConditionCostPercent%% higher cost.",
 			"cost":25,
 			"params": {
 				"type":"rare_ore",
@@ -78,7 +78,7 @@
 		},
 		"resource_organics":{
 			"name":"Organics Prospecting",
-			"desc":"Upgrades the %s resource level on your starting planet by one. If none exists, will add %s for a %s higher cost.",
+			"desc":"Upgrades the $resourceName resource level on your starting planet by one. If none exists, will add $upgradeConditionName for a $noConditionCostPercent%% higher cost.",
 			"cost":20,
 			"params": {
 				"type":"organics",
@@ -89,7 +89,7 @@
 		},
 		"resource_volatiles":{
 			"name":"Volatiles Prospecting",
-			"desc":"Upgrades the %s resource level on your starting planet by one. If none exists, will add %s for a %s higher cost.",
+			"desc":"Upgrades the $resourceName resource level on your starting planet by one. If none exists, will add $upgradeConditionName for a $noConditionCostPercent%% higher cost.",
 			"cost":35,
 			"params": {
 				"type":"volatiles",
