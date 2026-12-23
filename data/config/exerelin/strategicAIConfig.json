@@ -33,7 +33,7 @@
 		},
 		"pirateActivity":{
 			"name":"Pirate Activity",
-			"desc":"We have %s case(s) of pirate, Pather or other malicious activity on our markets. Soon we will need to destroy the nest from which these rats originate.",
+			"desc":"We have $rageActivityCount case(s) of pirate, Pather or other malicious activity on our markets. Soon we will need to destroy the nest from which these rats originate.",
 			"classPath":"exerelin.campaign.ai.concern.PirateActivityConcern",
 			"icon":"graphics/icons/markets/pirate_activity.png",
 			"tags":["military", "canBaseStrike", "trait_law_and_order"],
@@ -48,7 +48,7 @@
 		},
 		"generalWarfare":{
 			"name":"General Warfare",
-			"desc":"We are at war with %s faction(s) and should take action against our enemies.",
+			"desc":"We are at war with $enemyFactionsCount faction(s) and should take action against our enemies.",
 			"classPath":"exerelin.campaign.ai.concern.GeneralWarfareConcern",
 			"cooldownMult":0.5,	# actions have halved cooldown for this concern
 			"antiRepetitionMult":0.5,	# actions generate half the anti-repetition points for this concern

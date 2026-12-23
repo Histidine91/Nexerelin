@@ -15,6 +15,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Conditions;
 import com.fs.starfarer.api.impl.campaign.ids.Industries;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
+import exerelin.utilities.NexUtils;
 import exerelin.utilities.StringHelper;
 import exerelin.world.factionsetup.FactionSetupHandler.FactionSetupItemDef;
 import java.util.ArrayList;
@@ -156,12 +157,12 @@ public class ResourceUpgrade extends FactionSetupItem {
 		if (def.params.containsKey("resourceName"))
 			resName = (String)def.params.get("resourceName");
 		
-		String condId = (String)CONDITION_IDS.get(type).get(0);
+		String condId = CONDITION_IDS.get(type).get(0);
 		String condName = Global.getSettings().getMarketConditionSpec(condId).getName();
-		String costMod = (int)((NO_CONDITION_COST_MULT - 1) * 100) + "%";
+		String costMod = Misc.getRoundedValue((NO_CONDITION_COST_MULT - 1) * 100);
 		
 		String desc = def.desc;
-		tooltip.addPara(desc, 3, Misc.getHighlightColor(), resName, condName, costMod);
+		tooltip.addPara(desc.replace("$resourceName", resName).replace("$upgradeConditionName", condName).replace("$noConditionCostPercent", costMod), 3, Misc.getHighlightColor(), NexUtils.extractHighlights(desc, "$resourceName", resName, "$upgradeConditionName", condName, "$noConditionCostPercent", costMod + "%"));
 	}
 	
 	@Override

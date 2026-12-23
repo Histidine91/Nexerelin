@@ -63,6 +63,12 @@ public class CustomStartDefs {
 			def.factionId = defJson.optString("factionId", Factions.PLAYER);
 			def.randomSector = defJson.optInt("randomSector", 0);
 			def.configStartingResources = defJson.optBoolean("configStartingResources", true);
+
+			try {
+				var t1 = defJson.optJSONArray("difficultyTextColor");
+				if (t1 != null)
+					def.optDifficultyColor = new Color(t1.getInt(0), t1.getInt(1), t1.getInt(2));
+			} catch (Exception ignored){}
 			
 			addCustomStart(def);
 		}
@@ -90,6 +96,12 @@ public class CustomStartDefs {
 		if (!difficultyColors.containsKey(difficulty))
 			return Misc.getHighlightColor();
 		return difficultyColors.get(difficulty);
+	}
+
+	public static Color getDifficultyColorV2(CustomStartDef unit) {
+		if (unit.optDifficultyColor != null)
+			return unit.optDifficultyColor;
+		return getDifficultyColor(unit.difficulty);
 	}
 	
 	public static void loadCustomStart(String id, InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
@@ -119,6 +131,7 @@ public class CustomStartDefs {
 		public String requiredModId;
 		public int randomSector;
 		public boolean configStartingResources = true;
+		public Color optDifficultyColor = null;
 		
 		public CustomStartDef(String id, String name, String desc, String className) {
 			this.id = id;

@@ -579,4 +579,39 @@ public class NexUtils
 			return null;
 		}
 	}
+
+	public static String[] extractHighlights(String input, String... pairs) {
+		if (input == null || input.isEmpty()) return new String[0];
+		// 长度降序，保证同位置最长 key 优先命中
+
+		Map<String, String> map = new HashMap<>();
+		for (int i = 0; i < pairs.length; i += 2) {
+			map.put(pairs[i], pairs[i + 1]);
+		}
+
+		var keys = map.entrySet().stream()
+				.filter(e -> e.getKey() != null && !e.getKey().isEmpty())
+				.sorted(Comparator.comparingInt((Map.Entry<String, String> e) -> e.getKey().length()).reversed())
+				.toList();
+		List<String> result = new ArrayList<>();
+		int i = 0;
+		while (i < input.length()) {
+			if (input.charAt(i) == '$') {
+				boolean hit = false;
+				for (var e : keys) {
+					String k = e.getKey();
+					if (input.startsWith(k, i)) {
+						result.add(e.getValue());
+						i += k.length();
+						hit = true;
+						break; // 已按长度降序，第一个命中即最长
+					}
+				}
+				if (!hit) i++; // 孤立的 $，跳过
+			} else {
+				i++;
+			}
+		}
+		return result.toArray(String[]::new);
+	}
 }

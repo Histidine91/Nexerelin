@@ -76,7 +76,7 @@
 		},
 		"destabilizeMarket":{
 			"name":"Destabilize Market",
-			"nameForSub":"Destabilize %s",
+			"nameForSub":"Destabilize $marketName",
 			"className":"exerelin.campaign.intel.agents.DestabilizeMarket",
 			"time":20,
 			"successChance":0.65,
@@ -94,7 +94,7 @@
 		},
 		"sabotageIndustry":{
 			"name":"Sabotage Industry",
-			"nameForSub":"Sabotage %s",
+			"nameForSub":"Sabotage $industryName",
 			"className":"exerelin.campaign.intel.agents.SabotageIndustry",
 			"time":45,
 			"successChance":0.5,
@@ -113,7 +113,7 @@
 		},
 		"destroyCommodities":{
 			"name":"Destroy Commodity Stocks",
-			"nameForSub":"Destroy %s Stocks",
+			"nameForSub":"Destroy $commodityName Stocks",
 			"className":"exerelin.campaign.intel.agents.DestroyCommodityStocks",
 			"time":25,
 			"successChance":0.65,

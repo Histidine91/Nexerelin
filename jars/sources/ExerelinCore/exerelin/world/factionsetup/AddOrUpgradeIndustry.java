@@ -53,7 +53,7 @@ public class AddOrUpgradeIndustry extends FactionSetupItem {
 		String industryName = Global.getSettings().getIndustrySpec(toAdd).getName();
 		
 		String desc = def.desc;
-		tooltip.addPara(desc, 3, Misc.getHighlightColor(), industryName);
+		tooltip.addPara(desc.replace("$industryName", industryName), 3, Misc.getHighlightColor(), industryName);
 	}
 	
 	@Override
